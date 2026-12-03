@@ -34,6 +34,7 @@ src/
     apps.astro                web / Android phone / Android TV / Android Auto
     server.astro              administration, plugins, ops, architecture
     install.astro             docker compose, tags, env vars, GPU, Unraid
+    compare.astro             Vora next to Plex, Emby, Jellyfin and Silo (data in data/compare.ts)
     404.astro
   styles/global.css           all tokens and component styles
 screenshots-src/              source PNGs, by platform folder (tracked)

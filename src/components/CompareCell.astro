@@ -1,0 +1,33 @@
+---
+/*
+ * One cell of a /compare table: a status mark (icon or pill) and an optional note.
+ * Styles live in global.css under "Compare".
+ */
+import { marks, type Cell } from '../data/compare';
+
+interface Props {
+  cell: Cell;
+  /** Tints the cell as Vora's column. */
+  vora?: boolean;
+  /** Replaces "Yes" for this cell, e.g. "Included". */
+  yesLabel?: string;
+}
+
+const { cell, vora = false, yesLabel } = Astro.props;
+const [code, note] = cell;
+const mark = marks[code];
+const label = code === 'y' && yesLabel ? yesLabel : mark.label;
+const muted = code === 'n' || code === 'u';
+---
+
+<td class:list={['cmp-cell', { 'cmp-cell--vora': vora }]}>
+  {mark.pill ? (
+    <span class={`cmp-pill cmp-pill--${mark.cls}`}>{label}</span>
+  ) : (
+    <span class={`cmp-mark cmp-mark--${mark.cls}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={mark.icon} /></svg>
+      {label}
+    </span>
+  )}
+  {note && <span class:list={['cmp-note', { 'cmp-note--muted': muted }]}>{note}</span>}
+</td>
