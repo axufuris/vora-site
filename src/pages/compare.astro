@@ -1,0 +1,473 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import CompareCell from '../components/CompareCell.astro';
+import { apps, areas, checked, paywall, sameEverywhere, servers, sources } from '../data/compare';
+
+const repo = 'https://github.com/axufuris/VoraMediaServer';
+const filters = [{ id: 'all', name: 'Everything' }, ...areas.map(({ id, name }) => ({ id, name }))];
+const others = servers.slice(1);
+---
+
+<Base
+  title="How Vora compares with Plex, Emby, Jellyfin and Silo"
+  description="Vora side by side with Plex, Emby, Jellyfin and Silo: what each costs, what it holds, which screens it reaches, what Plex Pass and Emby Premiere charge for, and where each one is ahead."
+>
+  <section class="hero">
+    <div class="shell">
+      <span class="hero__badge"><b>Checked {checked}</b> · Every claim is linked at the bottom</span>
+
+      <h1>
+        How Vora compares<br />
+        <span class="gradient-text">with Plex, Emby, Jellyfin and Silo</span>
+      </h1>
+
+      <p class="lede">
+        All five turn the films, shows and music you already own into something that streams at home
+        and away. They differ in what they cost, what they hold and which screens they reach. Here
+        they are side by side — including the places where Vora is not ahead yet.
+      </p>
+
+      <nav class="surface-nav cmp-jump" aria-label="On this page">
+        <a href="#glance">At a glance</a>
+        <a href="#only">Only in Vora</a>
+        <a href="#paywall">No paywall</a>
+        <a href="#table">Feature by feature</a>
+        <a href="#screens">Every screen</a>
+        <a href="#ahead">Where others lead</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="glance">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">At a glance</span>
+        <h2>The short version</h2>
+      </div>
+
+      <div class="cmp-glance">
+        <article class="cmp-glance__vora">
+          <div class="cmp-glance__lead">
+            <img src="/vora-logo.svg" alt="Vora" width="87" height="24" />
+            <p class="cmp-price">Free server</p>
+            <p>The server is free and always will be. No account to make.</p>
+          </div>
+          <ul class="checklist">
+            <li>Open-source server and web app (AGPL-3.0), plus native apps</li>
+            <li>Films, shows, music, podcasts, internet radio and live TV</li>
+            <li>Apps for web, Windows, Linux, Mac, iPhone, iPad, Apple TV, Android, Android TV, Fire TV and Roku</li>
+            <li>In the car with Android Auto and CarPlay</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Plex</h3>
+          <p class="cmp-price">Free tier, then <span class="cmp-nowrap">$6.99/mo</span></p>
+          <ul class="checklist checklist--muted">
+            <li>Closed source; a plex.tv account is required</li>
+            <li>Your own videos away from home need Plex Pass, or a Remote Watch Pass at $2.99 a month</li>
+            <li>Lifetime Plex Pass: $749.99 since July 2026</li>
+            <li>Apps on nearly every screen, smart TVs and consoles included</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Emby</h3>
+          <p class="cmp-price">Free server, then <span class="cmp-nowrap">$4.99/mo</span></p>
+          <ul class="checklist checklist--muted">
+            <li>Closed source since 2018; no account needed</li>
+            <li>Phone and computer apps, live TV and hardware transcoding need Emby Premiere</li>
+            <li>Lifetime Premiere: $119, for up to 30 devices</li>
+            <li>Free playback on Roku, Apple TV, Samsung and LG, and up to five Android or Fire TV devices</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Jellyfin</h3>
+          <p class="cmp-price">Free</p>
+          <ul class="checklist checklist--muted">
+            <li>Open source (GPL), server and apps alike; no account</li>
+            <li>Films, shows, music, books, photos and live TV</li>
+            <li>Installs natively on Windows, macOS and Linux</li>
+            <li>Much of its depth comes from plugins; version 12 needed every plugin rebuilt</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Silo</h3>
+          <p class="cmp-price">Free</p>
+          <ul class="checklist checklist--muted">
+            <li>Open source (AGPL); no account</li>
+            <li>Still before 1.0: films and shows now, books and audiobooks in beta</li>
+            <li>No music, and live TV is ruled out by design</li>
+            <li>Apps for web, iPhone, iPad and Apple TV; Android in beta</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="only">
+    <div class="shell">
+      <div class="section-head center">
+        <span class="eyebrow">Only in Vora</span>
+        <h2>Three things none of the others do</h2>
+        <p class="lede">Checked against Plex, Emby, Jellyfin and Silo as they stood on {checked}.</p>
+      </div>
+
+      <div class="spotlight">
+        <div class="spotlight__body">
+          <span class="eyebrow">Everything in one app</span>
+          <h3>Films, shows, music, podcasts, radio and live TV</h3>
+          <p>
+            Vora is the only one with all six built into the server. The ball game, a podcast on the
+            commute and an album while you cook are all in the same app, with the same profiles and the
+            same Continue rows.
+          </p>
+          <p>
+            Emby comes closest, but its podcasts and live TV need Emby Premiere and it has no internet
+            radio of its own. Plex dropped podcasts in 2022 and has no internet radio, Jellyfin has
+            neither, and Silo has no music and has ruled out live TV.
+          </p>
+        </div>
+        <Shot
+          src="web/podcasts"
+          url="vora.local/podcasts"
+          alt="The Vora podcasts page with subscribed shows and new episodes"
+        />
+      </div>
+
+      <div class="spotlight spotlight--reverse">
+        <div class="spotlight__body">
+          <span class="eyebrow">Requests</span>
+          <h3>The watchlist is the request button</h3>
+          <p>
+            Add something you do not have yet and Vora sends it to Radarr or Sonarr — straight away, or
+            once an admin approves it — then lets you know when it lands. Plex, Emby and Jellyfin need a
+            separate request app such as Overseerr or Jellyseerr for this, and Emby has no watchlist at
+            all. Silo takes requests but does not pass them on.
+          </p>
+        </div>
+        <Shot
+          src="web/watchlist"
+          url="vora.local/watchlist"
+          alt="The Vora watchlist with titles in the library and titles waiting on a request"
+        />
+      </div>
+
+      <div class="spotlight">
+        <div class="spotlight__body">
+          <span class="eyebrow">AI collections</span>
+          <h3>Name a universe, get it in story order</h3>
+          <p>
+            Type &ldquo;every Marvel Cinematic Universe film and show&rdquo; and Vora builds the
+            collection from your library, keeps it current, and can sort it into the order the story
+            happens rather than the order it was released.
+          </p>
+          <p>
+            It runs on your own OpenAI key or a local model such as Ollama, it is off until you turn it
+            on, and every token it spends is itemised. None of the other four builds collections this
+            way.
+          </p>
+        </div>
+        <Shot
+          src="web/ai-collection-chronological-ordering"
+          frame="plain"
+          class="cmp-narrow"
+          alt="A collection sorted into in-universe chronological order"
+        />
+      </div>
+
+      <div class="cmp-also">
+        <h3>Also in the box</h3>
+        <p class="muted">Not unique to Vora, but built into the server rather than bolted on.</p>
+        <ul class="checklist">
+          <li><strong>Every playback decision explained.</strong> Which version and track won, why, and what the runners-up scored.</li>
+          <li><strong>Skips more than the intro.</strong> Recaps, previews, credits and post-credits scenes, detected on your own server, with markers you can edit.</li>
+          <li><strong>Live TV from tuners and IPTV logins.</strong> HDHomeRun, M3U and Xtream Codes, with a shared pause-and-rewind buffer.</li>
+          <li><strong>Single sign-on and LDAP.</strong> Sign in with your own identity provider or directory, no plugin needed.</li>
+          <li><strong>Posters that badge themselves.</strong> Resolution, HDR, audio and ratings overlays, designed in the admin.</li>
+          <li><strong>Music that keeps going.</strong> Daily and mood mixes, endless stations, synced lyrics, and Blends of two people's taste.</li>
+          <li><strong>More machines, more streams.</strong> Spare computers can take on transcoding work.</li>
+          <li><strong>Your Plex history comes too.</strong> Watch state and ratings for every Plex Home user.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="paywall">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">No paywall</span>
+        <h2>What Plex Pass and Emby Premiere charge for, Vora includes</h2>
+        <p class="lede">
+          Plex Pass is $6.99 a month, $69.99 a year or $749.99 for life. Emby Premiere is $4.99 a month,
+          $54 a year or $119 for life. Most of what follows needs one or the other. In Vora it is built
+          into the server, which is free — as Jellyfin and Silo are.
+        </p>
+      </div>
+
+      <div class="table-wrap cmp-table">
+        <table class="cmp-pay">
+          <caption class="visually-hidden">Features that need Plex Pass or Emby Premiere, and what Vora does</caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">In Plex</th>
+              <th scope="col">In Emby</th>
+              <th scope="col" class="cmp-cell--vora"><img src="/vora-logo.svg" alt="In Vora" width="62" height="17" /></th>
+            </tr>
+          </thead>
+          <tbody>
+            {paywall.map((r) => (
+              <tr>
+                <th scope="row">{r.feature}</th>
+                <CompareCell cell={r.cells[0]} />
+                <CompareCell cell={r.cells[1]} />
+                <CompareCell cell={r.cells[2]} vora yesLabel="Included" />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top: 0.9rem;">
+        Prices in US dollars from plex.tv/plans and emby.media/premiere, {checked}. One Emby Premiere
+        key covers up to 30 devices.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="table">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">Feature by feature</span>
+        <h2>The whole list</h2>
+        <p class="lede">
+          Where a feature is partial, in beta, behind a plugin or behind a paid plan, the cell says so.
+          Where Vora falls short, it says that too.
+        </p>
+      </div>
+
+      <div class="cmp-filter">
+        {filters.map((f, i) => (
+          <>
+            <input type="radio" name="cmp-area" id={`cmp-area-${f.id}`} checked={i === 0} />
+            <label for={`cmp-area-${f.id}`}>{f.name}</label>
+          </>
+        ))}
+        <span class="cmp-filter__break" aria-hidden="true"></span>
+        <input type="checkbox" id="cmp-same" />
+        <label class="cmp-filter__check" for="cmp-same">Hide rows where all five match</label>
+
+        <div class="cmp-key" aria-label="Key">
+          <span><span class="cmp-mark cmp-mark--yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>Yes</span> included</span>
+          <span><span class="cmp-mark cmp-mark--part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 3.5v17" /></svg>Partly</span> the note says how</span>
+          <span><span class="cmp-mark cmp-mark--plugin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v4M15 3v4M6.5 7h11v4a5.5 5.5 0 0 1-11 0zM12 16.5V21" /></svg>Plugin</span> needs an add-on</span>
+          <span><span class="cmp-pill cmp-pill--beta">Beta</span> not finished yet</span>
+          <span><span class="cmp-pill cmp-pill--paid">Plex Pass</span><span class="cmp-pill cmp-pill--paid">Premiere</span> paid plan</span>
+          <span><span class="cmp-pill cmp-pill--soon">Coming soon</span> on Vora's roadmap</span>
+          <span><span class="cmp-mark cmp-mark--no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10" /></svg>No</span></span>
+        </div>
+
+        <div class="table-wrap cmp-table cmp-table--full">
+          <table>
+            <caption class="visually-hidden">Vora, Plex, Emby, Jellyfin and Silo compared feature by feature</caption>
+            <colgroup>
+              <col class="cmp-col-feature" />
+              {servers.map(() => <col />)}
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                {servers.map((s) => <th scope="col">{s}</th>)}
+              </tr>
+            </thead>
+            {areas.map((area) => (
+              <tbody data-area={area.id}>
+                <tr class="cmp-group">
+                  <th scope="rowgroup">{area.name}</th>
+                  <td class="cmp-cell--vora" aria-hidden="true"><img src="/vora-logo.svg" alt="" width="62" height="17" /></td>
+                  {others.map((s) => <td aria-hidden="true">{s}</td>)}
+                </tr>
+                {area.rows.map((r) => (
+                  <tr data-same={sameEverywhere(r) ? 'true' : undefined}>
+                    <th scope="row">
+                      {r.feature}
+                      {r.hint && <span class="cmp-hint">{r.hint}</span>}
+                    </th>
+                    {r.cells.map((c, i) => <CompareCell cell={c} vora={i === 0} />)}
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="screens">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">Every screen</span>
+        <h2>Where you can watch</h2>
+        <p class="lede">
+          Official apps only, from the platform's own store unless the cell says otherwise. Emby's phone,
+          computer and console apps need Emby Premiere before they will play.
+        </p>
+      </div>
+
+      <div class="table-wrap cmp-table">
+        <table>
+          <caption class="visually-hidden">Official apps for each server</caption>
+          <colgroup>
+            <col class="cmp-col-feature" />
+            {servers.map(() => <col />)}
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Screen</th>
+              <th scope="col" class="cmp-cell--vora"><img src="/vora-logo.svg" alt="Vora" width="62" height="17" /></th>
+              {others.map((s) => <th scope="col" class="cmp-server">{s}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {apps.map((r) => (
+              <tr>
+                <th scope="row">{r.feature}</th>
+                {r.cells.map((c, i) => <CompareCell cell={c} vora={i === 0} />)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ahead">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">Fair is fair</span>
+        <h2>Where the others are ahead</h2>
+        <p class="lede">
+          No server does everything. If one of these matters most to you, another server may suit you
+          better today — and several of them are on Vora's list.
+        </p>
+      </div>
+
+      <div class="grid cmp-ahead">
+        <article class="card">
+          <h3>Plex</h3>
+          <ul class="checklist checklist--muted">
+            <li>Apps on nearly every screen, including Samsung, LG and Vizio TVs, Xbox and PlayStation</li>
+            <li>Reach your server from anywhere through Plex's relay, with nothing to set up</li>
+            <li>Photo libraries, two-factor sign-in, and gapless music in Plexamp</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Emby</h3>
+          <ul class="checklist checklist--muted">
+            <li>Native installs for Windows, macOS, Linux and most NAS boxes, ARM included</li>
+            <li>Apps for Samsung and LG TVs, Xbox and PS4</li>
+            <li>Photos, books and comics today, plus chapters</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Jellyfin</h3>
+          <ul class="checklist checklist--muted">
+            <li>Installs natively on Windows, macOS and Linux, and on more kinds of hardware</li>
+            <li>Books, comics and photos, and SyncPlay for watching together</li>
+            <li>Offline downloads, chapters, and years of community plugins</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Silo</h3>
+          <ul class="checklist checklist--muted">
+            <li>Offline downloads on iPhone and Android</li>
+            <li>Dolby Vision profile 7 converted to 8.1, so it plays as Dolby Vision on more devices</li>
+            <li>Subtitles synced to the audio or generated from it, and servers on ARM64</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="cmp-subhead">Coming to Vora</h3>
+      <div class="roadmap cmp-roadmap">
+        <article>
+          <span class="cmp-pill cmp-pill--soon">Coming soon</span>
+          <h3>Vora on Windows</h3>
+          <p>Install the server on a Windows PC like any other app, with GPU transcoding and one-click updates.</p>
+        </article>
+        <article>
+          <span class="cmp-pill cmp-pill--soon">Coming soon</span>
+          <h3>Offline downloads</h3>
+          <p>Take films and episodes with you on a phone or tablet, and keep your place when you are back online.</p>
+        </article>
+        <article>
+          <span class="cmp-pill cmp-pill--soon">Coming soon</span>
+          <h3>Books, comics and audiobooks</h3>
+          <p>All three as libraries of their own, with covers, metadata, and your place kept on every device.</p>
+        </article>
+        <article>
+          <span class="cmp-pill cmp-pill--soon">Coming soon</span>
+          <h3>Photo libraries</h3>
+          <p>Your photo collection as a library of its own, next to films, shows and music.</p>
+        </article>
+        <article>
+          <span class="cmp-pill cmp-pill--beta">Being built</span>
+          <h3>Several servers as one</h3>
+          <p>Search, watchlist and Continue Watching across every server you use.</p>
+        </article>
+      </div>
+
+      <div class="cta-band" style="margin-top: clamp(3.5rem, 7vw, 5rem);">
+        <h2 style="font-size: clamp(1.4rem, 2.6vw, 1.9rem);">Coming from Plex?</h2>
+        <p class="lede center">
+          Run Vora alongside it for a while. The Plex importer brings across what each person has
+          watched and rated, for every Plex Home user, so nobody starts from the beginning.
+        </p>
+        <div class="btn-row" style="justify-content: center;">
+          <a class="btn btn--primary" href="/install">Install Vora</a>
+          <a class="btn btn--ghost" href="/features">See every feature</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight section--alt" id="sources">
+    <div class="shell">
+      <div class="cmp-sources">
+        <div>
+          <span class="eyebrow">Sources</span>
+          <h2 style="font-size: clamp(1.4rem, 2.6vw, 1.9rem);">How this was checked</h2>
+          <p class="muted" style="font-size: 0.95rem;">
+            Vora's column comes from its own source code on {checked}. The others come from their
+            websites, documentation, release notes and forums on the same day.
+          </p>
+          <p class="muted" style="font-size: 0.95rem;">
+            Software changes quickly. If a cell is out of date,
+            <a href={`${repo}/issues`} rel="noopener">open an issue</a> with a link and it will be
+            corrected.
+          </p>
+          <p class="muted" id="footnote-1">
+            ¹ To show where a device is signing in from, Vora looks up the IP address of viewers outside
+            your network with ipwho.is. Your watch history only leaves the server if you turn on an AI
+            feature or Last.fm scrobbling.
+          </p>
+        </div>
+        <ul>
+          {sources.map((s) => (
+            <li>
+              <a href={s.href} rel="noopener">{s.label}</a>
+              {s.date && <span class="muted"> · {s.date}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="muted cmp-legal">
+        Plex, Emby, Jellyfin and Silo are trademarks of their owners. Vora is not affiliated with any of them.
+      </p>
+    </div>
+  </section>
+</Base>
