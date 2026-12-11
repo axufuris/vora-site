@@ -7,6 +7,7 @@ const links = [
   { href: '/compare', label: 'Compare', short: 'Compare' },
 ];
 const repo = 'https://github.com/axufuris/VoraMediaServer';
+const discord = 'https://discord.gg/X8UsBptTGB';
 ---
 
 <header class="nav">
@@ -22,6 +23,7 @@ const repo = 'https://github.com/axufuris/VoraMediaServer';
           <span class="nav__label-short">{link.short}</span>
         </a>
       ))}
+      <a class="nav__hide-sm" href={discord} rel="noopener">Discord</a>
       <a class="nav__hide-sm" href={repo} rel="noopener">GitHub</a>
     </nav>
 
