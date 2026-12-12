@@ -119,8 +119,8 @@ docker compose logs -f vora`}</Code>
             <p>
               Open <code>http://your-host:8080</code>. The first account you create through the setup flow
               becomes the server admin, and signing in opens the Setup Guide, which walks through playback,
-              providers, live TV, podcasts, music and AI. Then add your libraries from the admin area and
-              let the first scan run.
+              remote access, sign-ups and email, the metadata and ratings providers, live TV, podcasts,
+              music, AI and backups. Then add your libraries from the admin area and let the first scan run.
             </p>
           </div>
         </div>
@@ -191,7 +191,9 @@ docker compose logs -f vora`}</Code>
         <Code label="environment">{`Vora__PluginSettings__tmdb_metadata__api_key: "YOUR_TMDB_KEY"
 Vora__PluginSettings__tvdb_metadata__api_key: "YOUR_TVDB_KEY"
 Vora__PluginSettings__fanart_artwork__api_key: "YOUR_FANART_KEY"
-Vora__PluginSettings__lastfm_listening__api_key: "YOUR_LASTFM_KEY"
+Vora__PluginSettings__omdb_imdb__api_key: "YOUR_OMDB_KEY"
+Vora__PluginSettings__mdblist_collection_sync__api_key: "YOUR_MDBLIST_KEY"
+Vora__PluginSettings__listenbrainz_listening__read_token: "YOUR_LISTENBRAINZ_TOKEN"
 Vora__PluginSettings__opensubtitles_search__api_key: "YOUR_OPENSUBS_KEY"
 Vora__PluginSettings__openai_recommendations__is_enabled: "true"`}</Code>
       </div>
