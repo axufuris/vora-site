@@ -7,11 +7,35 @@ import Platforms from '../components/Platforms.astro';
 
 const repo = 'https://github.com/axufuris/VoraMediaServer';
 const donate = 'https://paypal.me/axufuris';
+
+// The server, described for search engines. Only the server is free; the
+// native apps are never described as free on this site.
+const software = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Vora Media Server',
+  alternateName: 'Vora',
+  applicationCategory: 'MultimediaApplication',
+  applicationSubCategory: 'Media server',
+  operatingSystem: 'Linux (Docker), unRAID',
+  description:
+    'A self-hosted media server for movies, TV shows, music, podcasts, internet radio and live TV, with apps for the web, iPhone, iPad, Apple TV, Android, Android TV, Fire TV, Roku, Android Auto and CarPlay.',
+  url: 'https://getvora.net/',
+  downloadUrl: 'https://getvora.net/install/',
+  installUrl: 'https://getvora.net/install/',
+  license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@id': 'https://getvora.net/#org' },
+  sameAs: [repo],
+  screenshot: 'https://getvora.net/og.png',
+};
 ---
 
 <Base
-  title="Vora — Your movies, shows, music and live TV on every screen"
-  description="Vora is a free media server for your own library, with an open-source server and web app. Movies and shows with cinematic detail pages, music with synced lyrics, podcasts, internet radio, and live TV with a real guide — on the web, your Windows or Linux desktop, your iPhone, iPad or Android phone, your TV, and in the car."
+  title="Vora — a free, self-hosted media server for every screen"
+  jsonLd={[software]}
+  description="Vora is a free, self-hosted media server for your own movies, TV shows and music, with an open-source server and web app. Stream your library with synced lyrics, podcasts, internet radio and live TV with IPTV support, on the web, iPhone, iPad, Apple TV, Android, Fire TV, Roku and in the car."
 >
   <section class="hero">
     <div class="shell">
@@ -25,20 +49,20 @@ const donate = 'https://paypal.me/axufuris';
       </h1>
 
       <p class="lede">
-        Vora turns your media collection into something that feels like a streaming service — cinematic
+        Vora is a free, self-hosted media server that turns your media collection into something that feels like a streaming service — cinematic
         artwork, cast and crew, synced lyrics, a real live-TV guide, and profiles for everyone in the
         house. It runs on the web, on Windows and Linux, on iPhone, iPad and Android phones, on Apple
         TV and Android TV, and on the dash of your car.
       </p>
 
       <div class="btn-row">
-        <a class="btn btn--primary" href="/features">See what it does</a>
-        <a class="btn btn--ghost" href="/apps">Every screen</a>
+        <a class="btn btn--primary" href="/features/">See what it does</a>
+        <a class="btn btn--ghost" href="/apps/">Every screen</a>
       </div>
 
       <p class="muted" style="margin-top: 1.6rem; max-width: 60ch;">
         Vora runs every day in real homes and gets regular updates. Keep your
-        backups, and <a href="/features#roadmap">here is what is coming next</a>.
+        backups, and <a href="/features/#roadmap">here is what is coming next</a>.
       </p>
 
       <Platforms />
@@ -230,7 +254,7 @@ const donate = 'https://paypal.me/axufuris';
             instead of a shrug.
           </p>
           <div class="btn-row">
-            <a class="btn btn--ghost" href="/features#streaming">How playback is decided</a>
+            <a class="btn btn--ghost" href="/features/#streaming">How playback is decided</a>
           </div>
         </div>
       </div>
@@ -260,7 +284,7 @@ const donate = 'https://paypal.me/axufuris';
       />
 
       <div class="btn-row" style="justify-content: center;">
-        <a class="btn btn--ghost" href="/apps">Tour every platform</a>
+        <a class="btn btn--ghost" href="/apps/">Tour every platform</a>
       </div>
     </div>
   </section>
@@ -296,7 +320,7 @@ const donate = 'https://paypal.me/axufuris';
             token it spends is itemised.
           </p>
           <div class="btn-row">
-            <a class="btn btn--ghost" href="/features#ai">How the AI features work</a>
+            <a class="btn btn--ghost" href="/features/#ai">How the AI features work</a>
           </div>
         </div>
         <Shot
@@ -332,7 +356,7 @@ const donate = 'https://paypal.me/axufuris';
       </div>
 
       <div class="doors">
-        <a class="door" href="/features">
+        <a class="door" href="/features/">
           <h3>What the app can do</h3>
           <p>
             The full tour — library and playback, discovery, live TV and DVR, music and podcasts,
@@ -341,7 +365,7 @@ const donate = 'https://paypal.me/axufuris';
           <span>Explore the features &rarr;</span>
         </a>
 
-        <a class="door" href="/server">
+        <a class="door" href="/server/">
           <h3>Running your own server</h3>
           <p>
             The administration side — libraries and scanning, plugins, IPTV, transcoding, backups, a Plex

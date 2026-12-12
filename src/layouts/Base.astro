@@ -6,10 +6,39 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description: string;
+  /** Extra schema.org objects for this page, added after the site-wide ones. */
+  jsonLd?: Record<string, unknown>[];
+  /** Keeps the page out of search results (the 404). */
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, jsonLd = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const site = Astro.site!.href;
+const repo = 'https://github.com/axufuris/VoraMediaServer';
+// Who publishes the site and what the site is, on every page, so search
+// engines tie getvora.net, the GitHub repo and the name Vora together.
+const structured = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': site + '#org',
+    name: 'Vora',
+    url: site,
+    logo: new URL('/vora-icon-512.png', site).href,
+    sameAs: [repo],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': site + '#site',
+    name: 'Vora',
+    alternateName: 'Vora Media Server',
+    url: site,
+    publisher: { '@id': site + '#org' },
+  },
+  ...jsonLd,
+];
 ---
 
 <!doctype html>
@@ -19,7 +48,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
@@ -28,7 +57,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vora, your movies, shows, music and live TV on every screen" />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {structured.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
     <meta name="theme-color" content="#0a0908" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
