@@ -1,0 +1,60 @@
+AMAZON APPSTORE — Fire TV listing (Appstore console > the app > Store listing)
+Plain text only: HTML fails Amazon's testing. Limits are Amazon's.
+Fire TV shows the short description; the long description shows on the website.
+
+DISPLAY TITLE (optional change, the listing is "Vora" today)
+Vora: Home Media Streaming
+
+SHORT DESCRIPTION (max about 1,200 characters; shown on Fire TV)
+Stream your own movies, TV shows, music and live TV from your Vora Media Server at home. Vora brings your personal media collection to Fire TV with full-screen artwork, Continue Watching and personalized recommendations, plus synced lyrics, podcasts, thousands of internet radio stations, and live TV with a program guide from HDHomeRun tuners or your IPTV service (M3U and Xtream Codes). Every person in the house gets their own profile, with PINs and rating limits for the kids. No ads, and no account with us. Vora needs a Vora Media Server: run your own (free, on Docker or unRAID) or sign in to one shared with you. Learn more at getvora.net.
+
+PRODUCT FEATURE BULLETS (3 to 5, one per line)
+Stream movies, TV shows, music, podcasts and radio from your own home media server
+Live TV with a program guide, recording and IPTV support (M3U and Xtream Codes)
+Personalized recommendations, Continue Watching and a watchlist for every profile
+Synced lyrics, playlists, smart playlists and daily, mood and artist mixes
+Profiles with PINs, rating limits and viewing hours for the kids
+
+LONG DESCRIPTION (max 4000)
+Vora streams your own media collection to the biggest screen in the house. Connect to your Vora Media Server at home and enjoy your movies, TV shows, music, podcasts, internet radio and live TV on Fire TV. No ads, and no account with us.
+
+Your files stay on your own computer or NAS. The Vora Media Server is free to run there, and Vora streams from it to every TV in the house.
+
+HOW PEOPLE USE VORA
+- Movie night: browse your library with full-screen artwork and press play.
+- Pick up where you left off: Continue Watching follows you from the living room to the bedroom TV, your phone and your tablet.
+- For the kids: give each child a profile with a PIN, rating limits and viewing hours.
+- Live TV without cable: watch and record channels from an antenna tuner or your IPTV service.
+- Music for the room: play an album, a mix or a radio station with the lyrics on screen.
+
+MOVIES & TV
+- Detail pages with cast, trailers, ratings and collections
+- Personalized recommendations in For You, built from what each profile watches
+- A watchlist, including titles you don't own yet
+- Discover what's trending, what's on streaming services and what's in cinemas, plus a release calendar
+- Skip intros and credits, and search for subtitles from the player
+- Each title plays in the best format your Fire TV supports
+
+MUSIC, PODCASTS & RADIO
+- A full music player with synced lyrics
+- Playlists, smart playlists, and daily, mood and artist mixes
+- Subscribe to podcasts and pick up where you left off
+- Thousands of internet radio stations
+
+LIVE TV & DVR, WITH IPTV SUPPORT
+- Live TV from HDHomeRun tuners and IPTV playlists (M3U and Xtream Codes)
+- A full program guide with channel logos and favorite channels
+- Pause and rewind live TV
+- Record episodes or whole series and watch the recordings anywhere
+
+FOR THE WHOLE HOUSEHOLD
+- Multiple profiles, each with its own Continue Watching and recommendations
+- PIN-protected profiles, rating limits and scheduled viewing hours
+- Sign in by entering a code or scanning a QR code with your phone
+- Several color themes to match your style
+
+WHAT YOU NEED
+Vora is the app for Vora Media Server, a self-hosted personal media server for media streaming at home and away. Run your own server (free, on Docker or unRAID) or sign in to one that a friend or family member shares with you. Learn more at https://getvora.net.
+
+KEYWORDS (comma separated)
+media server, home media server, media streaming, personal media, self-hosted, live TV, IPTV, M3U, DVR, TV tuner, music player, lyrics, podcasts, internet radio, movies, TV shows, recommendations, parental controls
