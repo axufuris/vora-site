@@ -1,32 +1,50 @@
-APP NAME (max 30)
-Vora
+GOOGLE PLAY — Main store listing (Android phones, tablets, Android TV, Google TV)
+Paste each block into the field of the same name. Limits are Google's.
+
+APP NAME (max 30; optional change, the listing is "Vora" today)
+Vora: Home Media Streaming
 
 SHORT DESCRIPTION (max 80)
-One app for your whole media server: movies, TV, music, live TV & more.
+Stream your movies, shows, music and live TV from your own home media server.
 
 FULL DESCRIPTION (max 4000)
-Vora is the companion app for the self-hosted Vora Media Server. Sign in to your server and enjoy your whole collection — movies, TV shows, music, live TV, podcasts, and internet radio — on your phone, tablet, and Android TV.
+Vora streams your own media collection to every screen in the house and beyond. Connect to your Vora Media Server at home and enjoy your movies, TV shows, music, podcasts, internet radio and live TV on your phone, tablet, Android TV and Google TV. No ads, and no account with us.
 
-Built for every screen, Vora is fast and easy to navigate, whether you're on the couch with a remote or on your phone: full-screen artwork, Continue Watching, collections, and personalized recommendations.
+Your files stay on your own computer or NAS. The Vora Media Server is free to run there, and Vora streams from it at home or away.
+
+HOW PEOPLE USE VORA
+• Movie night: browse your library on the TV with full-screen artwork and press play.
+• On the go: start an episode on the TV and finish it on your phone. Continue Watching follows you between devices.
+• In the car: Android Auto plays your music, playlists, radio stations and podcasts.
+• For the kids: give each child a profile with a PIN, rating limits and viewing hours.
+• Live TV without cable: watch and record channels from an antenna tuner or your IPTV service.
 
 MOVIES & TV
-- Browse your library with rich detail pages, collections, and watchlists
-- Pick up right where you left off with Continue Watching
-- Discover more with recommendations, cast pages, and a release calendar
+• Detail pages with cast, trailers, ratings and collections
+• Personalized recommendations in For You, built from what each profile watches
+• A watchlist, including titles you don't own yet
+• Discover what's trending, what's on streaming services and what's in cinemas, plus a release calendar
+• Skip intros and credits, and search for subtitles from the player
+• Each title plays in the best format your device supports
 
-MUSIC
-- A full music player with synced lyrics
-- Playlists and smart playlists
-- Internet radio and podcasts
-- Android Auto support
+MUSIC, PODCASTS & RADIO
+• A full music player with synced lyrics
+• Playlists, smart playlists, and daily, mood and artist mixes
+• Subscribe to podcasts and pick up where you left off
+• Thousands of internet radio stations
+• Android Auto support
 
-LIVE TV
-- Live TV with a full program guide
-- Favorite channels and recordings (IPTV)
+LIVE TV & DVR, WITH IPTV SUPPORT
+• Live TV from HDHomeRun tuners and IPTV playlists (M3U and Xtream Codes)
+• A full program guide with channel logos and favorite channels
+• Pause and rewind live TV
+• Record episodes or whole series and watch the recordings anywhere
 
 FOR THE WHOLE HOUSEHOLD
-- Multiple profiles, each with its own libraries and recommendations
-- PIN-protected profiles, content restrictions, and scheduled access times for kids
-- Multiple color themes to match your style
+• Multiple profiles, each with its own Continue Watching and recommendations
+• PIN-protected profiles, rating limits and scheduled viewing hours
+• Sign in on a TV by entering a code or scanning a QR code with your phone
+• Several color themes to match your style
 
-Vora requires access to a Vora Media Server. Run your own server or connect to one shared with you. Learn more at https://getvora.net.
+WHAT YOU NEED
+Vora is the app for Vora Media Server, a self-hosted personal media server for media streaming at home and away. Run your own server (free, on Docker or unRAID) or sign in to one that a friend or family member shares with you. Learn more at https://getvora.net.

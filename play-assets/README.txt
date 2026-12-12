@@ -8,6 +8,15 @@ COMMON TEXT ASSETS  (see store-listing-text.txt)
   Short description ... (copy from store-listing-text.txt)
   Full description .... (copy from store-listing-text.txt)
 
+LISTING TEXT FOR THE OTHER STORES  (pasted into each console by hand)
+  Amazon Appstore ..... store-listing-text-amazon.txt  (Fire TV)
+  Roku Channel Store .. store-listing-text-roku.txt
+  App Store ........... store-listing-text-apple.txt   (iPhone, iPad, Apple TV, Mac)
+  Every file says which console field each block goes in and its limit.
+  Claim only what that platform's app does (Android Auto on Google Play,
+  CarPlay on the App Store), never call the apps free (only the server),
+  and name no other media server.
+
 COMMON VISUAL ASSETS  -> graphics/
   App icon ............ graphics/app-icon-512x512.png       (512x512)
   Feature graphic ..... graphics/feature-graphic-1024x500.png (1024x500)

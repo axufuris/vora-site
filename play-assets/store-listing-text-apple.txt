@@ -1,0 +1,58 @@
+APP STORE — one universal listing for iPhone, iPad, Apple TV and Apple silicon Macs
+App Store Connect > Vora (id6836645744) > the version > App Information / version text.
+Limits are Apple's. The keywords field is not shown to people; don't repeat
+words already in the name or subtitle there, and leave no spaces after commas.
+
+NAME (max 30; optional change, the app is "Vora" today)
+Vora
+
+SUBTITLE (max 30)
+Stream your home media server
+
+PROMOTIONAL TEXT (max 170; can change without a new version)
+Movies, shows, music, podcasts, radio and live TV from your own Vora Media Server, on iPhone, iPad, Apple TV and in the car with CarPlay.
+
+KEYWORDS (max 100 characters)
+streaming,movies,tv,shows,music,iptv,live,dvr,podcast,radio,lyrics,carplay,personal,self-hosted,nas
+
+DESCRIPTION (max 4000)
+Vora streams your own media collection to every screen you own. Connect to your Vora Media Server at home and enjoy your movies, TV shows, music, podcasts, internet radio and live TV on iPhone, iPad, Apple TV and your Mac. No ads, and no account with us.
+
+Your files stay on your own computer or NAS. The Vora Media Server is free to run there, and Vora streams from it at home or away.
+
+HOW PEOPLE USE VORA
+• Movie night: browse your library on Apple TV with full-screen artwork and press play.
+• On the go: start an episode on the TV and finish it on your iPhone or iPad. Continue Watching follows you between devices.
+• In the car: CarPlay plays your music, playlists, radio stations and podcasts.
+• For the kids: give each child a profile with a PIN, rating limits and viewing hours.
+• Live TV without cable: watch and record channels from an antenna tuner or your IPTV service.
+
+MOVIES & TV
+• Detail pages with cast, trailers, ratings and collections
+• Personalized recommendations in For You, built from what each profile watches
+• A watchlist, including titles you don't own yet
+• Discover what's trending, what's on streaming services and what's in cinemas, plus a release calendar
+• Skip intros and credits, and search for subtitles from the player
+• Each title plays in the best format your device supports
+
+MUSIC, PODCASTS & RADIO
+• A full music player with synced lyrics
+• Playlists, smart playlists, and daily, mood and artist mixes
+• Subscribe to podcasts and pick up where you left off
+• Thousands of internet radio stations
+• CarPlay support
+
+LIVE TV & DVR, WITH IPTV SUPPORT
+• Live TV from HDHomeRun tuners and IPTV playlists (M3U and Xtream Codes)
+• A full program guide with channel logos and favorite channels
+• Pause and rewind live TV
+• Record episodes or whole series and watch the recordings anywhere
+
+FOR THE WHOLE HOUSEHOLD
+• Multiple profiles, each with its own Continue Watching and recommendations
+• PIN-protected profiles, rating limits and scheduled viewing hours
+• Sign in on Apple TV by entering a code or scanning a QR code with your iPhone
+• Several color themes to match your style
+
+WHAT YOU NEED
+Vora is the app for Vora Media Server, a self-hosted personal media server. Run your own server (free, on Docker or unRAID) or sign in to one that a friend or family member shares with you. Learn more at https://getvora.net.

@@ -1,0 +1,23 @@
+ROKU CHANNEL STORE — developer.roku.com > the channel > Store info
+Limits are Roku's. Keep the web description to plain paragraphs: older
+dashboard versions rejected some line breaks, so if it complains, join the
+lines into one paragraph.
+
+CHANNEL NAME (max 30; optional change, the channel is "Vora" today)
+Vora: Home Media Streaming
+
+DESCRIPTION (max 289; shown on the Roku device)
+Stream your movies, TV shows, music, podcasts, radio and live TV from your own Vora Media Server. Personalized recommendations, synced lyrics, a live TV guide with IPTV support, and profiles with PINs for the kids. Needs a Vora Media Server.
+
+WEB DESCRIPTION (max 1500; shown on the Roku website)
+Vora streams your own media collection to your Roku. Connect to your Vora Media Server at home and enjoy your movies, TV shows, music, podcasts, internet radio and live TV, with no ads and no account with us. Your files stay on your own computer or NAS; the Vora Media Server is free to run there.
+
+Movie night: browse your library with full-screen artwork, Continue Watching, a watchlist and personalized recommendations, skip intros and credits, and search for subtitles from the player. Discover what's trending, what's on streaming services and what's coming, with a release calendar.
+
+Music for the room: a full music player with synced lyrics, playlists, smart playlists, daily and mood mixes, podcasts and thousands of internet radio stations.
+
+Live TV without cable: watch, pause and record channels from HDHomeRun tuners or your IPTV service (M3U and Xtream Codes), with a full program guide and favorite channels.
+
+For the whole household: a profile for everyone, with PINs, rating limits and viewing hours for the kids. Sign in by scanning a QR code with your phone.
+
+Vora needs a Vora Media Server: run your own (free, on Docker or unRAID) or sign in to one shared with you. Learn more at https://getvora.net.
