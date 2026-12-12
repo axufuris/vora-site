@@ -6,8 +6,8 @@ const repo = 'https://github.com/axufuris/VoraMediaServer';
 
 const tags = [
   ['latest', 'The newest stable release. Recommended.'],
-  ['1.1, 1.1.0', 'Pin a specific release or minor line.'],
-  ['qa', 'Pre-release builds from the main branch. Expect breakage.'],
+  ['1, 1.4, 1.4.0', 'Pin a major line, a minor line or one exact release.'],
+  ['qa, qa-<short-sha>', 'Pre-release builds from the main branch. Expect breakage.'],
 ];
 
 const env = [
@@ -21,7 +21,7 @@ const env = [
 
 <Base
   title="Install Vora — Docker, docker compose, and Unraid"
-  description="Install the Vora media server with Docker or docker compose. PostgreSQL with pgvector, one container, optional NVIDIA GPU transcoding, and an Unraid walkthrough."
+  description="Install the Vora media server with Docker or docker compose. PostgreSQL with pgvector, one container, optional NVIDIA, Intel, AMD or Rockchip GPU transcoding, amd64 and arm64 images, and an Unraid walkthrough."
 >
   <section class="section section--tight">
     <div class="shell">
@@ -134,7 +134,10 @@ docker compose logs -f vora`}</Code>
         <span class="eyebrow">Image tags</span>
         <h2>Which tag to pull</h2>
         <p class="lede">
-          Images are published to GitHub Container Registry for <code>linux/amd64</code>.
+          Images are published to GitHub Container Registry for <code>linux/amd64</code> and
+          <code>linux/arm64</code> (Raspberry Pi 4/5, Rockchip boards, Apple-silicon Macs), and Docker
+          pulls the right one for the machine. On arm64 Vora uses a Rockchip board's video processor
+          when it can, otherwise the CPU.
         </p>
       </div>
 
@@ -205,25 +208,34 @@ Vora__PluginSettings__openai_recommendations__is_enabled: "true"`}</Code>
       <div class="split">
         <div>
           <span class="eyebrow">Optional</span>
-          <h2>NVIDIA GPU transcoding</h2>
+          <h2>GPU transcoding</h2>
           <p class="lede">
-            Install the NVIDIA Container Toolkit on the host and reserve a GPU. The image already carries
-            the driver capabilities it needs, so CUDA decode, NVENC encode, and HDR-to-SDR tone mapping
-            work without further configuration.
+            Vora transcodes on an NVIDIA, Intel or AMD GPU, or on a Rockchip board's video processor.
+            Hardware acceleration starts on Auto: Vora test-encodes a short clip on each GPU it can see
+            and uses the first that works, and a stream the GPU can't start is retried on the CPU.
           </p>
           <p class="muted">
-            Do not narrow <code>NVIDIA_DRIVER_CAPABILITIES</code> — dropping <code>libcuda.so.1</code> is the
-            usual cause of a transcode failing to start.
+            <strong>NVIDIA:</strong> install the NVIDIA Container Toolkit and reserve a GPU. The image
+            carries the driver capabilities it needs; do not narrow <code>NVIDIA_DRIVER_CAPABILITIES</code>,
+            which drops <code>libcuda.so.1</code>. <strong>Intel or AMD:</strong> pass in
+            <code>/dev/dri</code>, nothing else. <strong>Rockchip</strong> (new, being tested): a vendor
+            kernel with <code>/dev/mpp_service</code>, and the devices listed in the
+            <a href={`${repo}#rockchip-new-being-tested`} rel="noopener">README</a>.
           </p>
         </div>
 
-        <Code label="docker-compose.yml (vora service)">{`    deploy:
+        <Code label="docker-compose.yml (vora service)">{`    # NVIDIA
+    deploy:
       resources:
         reservations:
           devices:
             - driver: nvidia
               count: 1
-              capabilities: [gpu, video]`}</Code>
+              capabilities: [gpu, video]
+
+    # Intel or AMD
+    devices:
+      - /dev/dri:/dev/dri`}</Code>
       </div>
     </div>
   </section>
@@ -242,7 +254,7 @@ Vora__PluginSettings__openai_recommendations__is_enabled: "true"`}</Code>
             <li><strong>Leave Postgres unmapped</strong> — keeping the database off the LAN is safer, and Vora reaches it over the internal network.</li>
             <li><strong>PUID 99 / PGID 100</strong> — Unraid's <code>nobody:users</code>, which already own everything under <code>/mnt/user</code>.</li>
             <li><strong>Media read-only</strong> — set each library path to Access Mode <em>Read Only</em>.</li>
-            <li><strong>For GPU transcoding</strong> — install the Nvidia-Driver plugin and set Extra Parameters to <code>--runtime=nvidia</code>. Nothing else is required.</li>
+            <li><strong>For GPU transcoding</strong> — for NVIDIA, install the Nvidia-Driver plugin and set Extra Parameters to <code>--runtime=nvidia</code>; for Intel or AMD, add the Device <code>/dev/dri</code>. Nothing else is required.</li>
           </ul>
           <div class="btn-row">
             <a class="btn btn--ghost" href={`${repo}#unraid`} rel="noopener">Unraid template values</a>
