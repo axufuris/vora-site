@@ -6,7 +6,7 @@ const repo = 'https://github.com/axufuris/VoraMediaServer';
 
 const tags = [
   ['latest', 'The newest stable release. Recommended.'],
-  ['1, 1.4, 1.4.0', 'Pin a major line, a minor line or one exact release.'],
+  ['1, 1.5, 1.5.0', 'Pin a major line, a minor line or one exact release.'],
   ['qa, qa-<short-sha>', 'Pre-release builds from the main branch. Expect breakage.'],
 ];
 
@@ -48,7 +48,9 @@ const env = [
         <h2>docker compose</h2>
         <p class="lede">
           The fastest path. Save this as <code>docker-compose.yml</code>, change the two passwords and the
-          JWT secret, adjust the media paths, then run <code>docker compose up -d</code>.
+          JWT secret, adjust the media paths, then run <code>docker compose up -d</code>. UDP port
+          <code>7360</code> lets the TV apps find the server on your home network; without it they
+          connect by address.
         </p>
       </div>
 
@@ -72,6 +74,7 @@ const env = [
       - postgres
     ports:
       - "8080:8080"
+      - "7360:7360/udp"
     environment:
       PUID: 99
       PGID: 100
@@ -120,8 +123,9 @@ docker compose logs -f vora`}</Code>
             <p>
               Open <code>http://your-host:8080</code>. The first account you create through the setup flow
               becomes the server admin, and signing in opens the Setup Guide, which walks through playback,
-              remote access, sign-ups and email, the metadata and ratings providers, live TV, podcasts,
-              music, AI and backups. Then add your libraries from the admin area and let the first scan run.
+              remote access, sign-ups and email, client defaults, the metadata and ratings providers,
+              live TV, podcasts, music, AI and backups. Then add your libraries from the admin area and
+              let the first scan run.
             </p>
           </div>
         </div>
@@ -137,8 +141,9 @@ docker compose logs -f vora`}</Code>
         <p class="lede">
           Images are published to GitHub Container Registry for <code>linux/amd64</code> and
           <code>linux/arm64</code> (Raspberry Pi 4/5, Rockchip boards, Apple-silicon Macs), and Docker
-          pulls the right one for the machine. On arm64 Vora uses a Rockchip board's video processor
-          when it can, otherwise the CPU.
+          pulls the right one for the machine. The transcode worker image,
+          <code>ghcr.io/axufuris/vora-transcode-worker</code>, uses the same tags. On arm64 Vora uses a
+          Rockchip board's video processor when it can, otherwise the CPU.
         </p>
       </div>
 
@@ -223,6 +228,13 @@ Vora__PluginSettings__openai_recommendations__is_enabled: "true"`}</Code>
             kernel with <code>/dev/mpp_service</code>, and the devices listed in the
             <a href={`${repo}#rockchip-new-being-tested`} rel="noopener">README</a>.
           </p>
+          <p class="muted">
+            <strong>Transcode workers:</strong> another machine, such as a PC with a better GPU, can run
+            playback transcodes. Run the worker image (or the Windows worker installer) at the server's
+            version and point it at the server; the server still decides everything, and a stream whose
+            worker stops carries on from the server. Setup is in the
+            <a href={`${repo}#optional-transcode-workers`} rel="noopener">README</a>.
+          </p>
         </div>
 
         <Code label="docker-compose.yml (vora service)">{`    # NVIDIA
@@ -254,6 +266,7 @@ Vora__PluginSettings__openai_recommendations__is_enabled: "true"`}</Code>
           <ul class="checklist" style="margin-top: 1.5rem;">
             <li><strong>Leave Postgres unmapped</strong> — keeping the database off the LAN is safer, and Vora reaches it over the internal network.</li>
             <li><strong>PUID 99 / PGID 100</strong> — Unraid's <code>nobody:users</code>, which already own everything under <code>/mnt/user</code>.</li>
+            <li><strong>TV App Discovery</strong> — keep the template's UDP port <code>7360</code> so the TV apps can find the server on your network.</li>
             <li><strong>Media read-only</strong> — set each library path to Access Mode <em>Read Only</em>.</li>
             <li><strong>For GPU transcoding</strong> — for NVIDIA, install the Nvidia-Driver plugin and set Extra Parameters to <code>--runtime=nvidia</code>; for Intel or AMD, add the Device <code>/dev/dri</code>. Nothing else is required.</li>
           </ul>
@@ -268,7 +281,8 @@ Vora__PluginSettings__openai_recommendations__is_enabled: "true"`}</Code>
             Pull the new image and restart. Vora detects pending migrations and applies them before it
             serves traffic; your data volume and the Postgres directory persist. If a migration fails the
             container exits rather than serving a half-migrated schema. Background tasks that were queued
-            or running when it stopped are picked up again once it is back.
+            or running when it stopped are picked up again once it is back. Upgrade transcode workers
+            with the server, and publish UDP <code>7360</code> if you came from a version before 1.5.
           </p>
           <Code label="shell">{`docker compose pull vora
 docker compose up -d vora`}</Code>
@@ -290,9 +304,11 @@ docker compose up -d vora`}</Code>
           </p>
           <ul class="checklist" style="margin-top: 1.5rem;">
             <li><strong>Three questions</strong> — the port, Vora's own database or your PostgreSQL, and which account runs it.</li>
+            <li><strong>Firewall</strong> — Setup opens the port, and UDP <code>7360</code> for the TV apps to find the server, in Windows Firewall.</li>
             <li><strong>Media on a NAS</strong> — run Vora as a Windows user that can reach the share, and add libraries by UNC path (<code>\\nas\media\movies</code>), not a mapped drive letter.</li>
             <li><strong>GPU transcoding</strong> — NVIDIA, Intel Quick Sync and AMD, as in Docker.</li>
             <li><strong>Updates in one click</strong> — System Settings offers each new release; Vora saves a copy of the database, installs the signed update and restarts by itself. Or turn on automatic updates, which install overnight and wait while anyone is watching.</li>
+            <li><strong>Moving from Docker</strong> — a Docker backup restores onto a Windows install, or the other way round, and the restore maps each library folder to where it lives on the new server.</li>
             <li><strong>Transcode workers</strong> — a second installer turns a gaming PC into a GPU worker that follows its server's version.</li>
           </ul>
           <div class="btn-row">

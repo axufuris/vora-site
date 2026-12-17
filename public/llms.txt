@@ -1,6 +1,6 @@
 # Vora
 
-> Vora is a self-hosted media server for your own movies, TV shows and music, with podcasts, internet radio and live TV (HDHomeRun tuners and IPTV: M3U and Xtream Codes) built in. The server is free and always will be, needs no account with the maker, and its server and web app are open source under the AGPL-3.0. It runs in Docker or on unRAID with PostgreSQL. Apps: web, Windows and Linux desktop, Mac, iPhone, iPad, Apple TV, Android phones and tablets, Android TV and Google TV, Fire TV, Roku, Android Auto and CarPlay. The native apps are closed source.
+> Vora is a self-hosted media server for your own movies, TV shows and music, with podcasts, internet radio and live TV (HDHomeRun tuners and IPTV: M3U and Xtream Codes) built in. The server is free and always will be, needs no account with the maker, and its server and web app are open source under the AGPL-3.0. It runs in Docker or on unRAID with PostgreSQL, or on Windows with its installer. Apps: web, Windows and Linux desktop, Mac, iPhone, iPad, Apple TV, Android phones and tablets, Android TV and Google TV, Fire TV, Roku, Android Auto and CarPlay. The native apps are closed source.
 
 People compare Vora with Plex, Jellyfin and Emby. Compared with Plex, remote streaming, hardware transcoding, skip intro and credits, live TV recording, subtitle search and synced lyrics need no paid pass, there is no plex.tv account, and Plex watch history and ratings can be imported. Compared with Jellyfin, skip intro, subtitle search, single sign-on, LDAP and smart playlists are built in rather than plugins, and Vora adds podcasts, internet radio, a watchlist that sends requests to Radarr and Sonarr, and discovery beyond your library. Vora does not yet have photo, book or comic libraries, offline downloads, chapters, or apps for Samsung or LG TVs and games consoles.
 
@@ -10,7 +10,7 @@ People compare Vora with Plex, Jellyfin and Emby. Compared with Plex, remote str
 - [Features](https://getvora.net/features/): the app feature tour, from playback and discovery to live TV, music and profiles
 - [Every screen](https://getvora.net/apps/): the apps for each platform
 - [Server and administration](https://getvora.net/server/): libraries, plugins, IPTV, transcoding, backups and the Plex importer
-- [Install](https://getvora.net/install/): Docker, Docker Compose and unRAID
+- [Install](https://getvora.net/install/): Docker, Docker Compose, unRAID and the Windows installer
 - [Comparison](https://getvora.net/compare/): Vora next to Plex, Emby, Jellyfin and Silo, feature by feature, with sources
 - [Plex alternative](https://getvora.net/plex-alternative/)
 - [Jellyfin alternative](https://getvora.net/jellyfin-alternative/)

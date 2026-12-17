@@ -10,7 +10,8 @@ const providers = [
   ['Artwork', 'TMDB, TVDB, Fanart.tv, MediUX, TheAudioDB, MusicBrainz, MyAnimeList, local assets'],
   ['Discovery', 'TMDB Discovery, MyAnimeList Discovery, iTunes podcasts'],
   ['Lists & chronology', 'Trakt.tv, MDbList, IMDb public lists, AI franchise ordering'],
-  ['Music', 'ListenBrainz and MusicBrainz popularity, genres and biographies (no key), ListenBrainz and optional Last.fm scrobbling, Genius and LRCLIB lyrics'],
+  ['Music', 'ListenBrainz and MusicBrainz popularity, genres and biographies, with Last.fm optional (ListenBrainz top songs and albums need a user token); ListenBrainz and optional Last.fm scrobbling; Genius and LRCLIB lyrics'],
+  ['Skip markers', 'TheIntroDB, chosen per library, alongside detection on your own server'],
   ['Requests', 'Radarr and Sonarr requesters plus release calendars'],
   ['Subtitles', 'OpenSubtitles search with API-key or account authentication'],
   ['Extras', 'SerpApi showtimes, OpenAI smart recommendations, native poster overlays'],
@@ -26,9 +27,10 @@ const providers = [
       <span class="eyebrow">Server</span>
       <h1 style="font-size: clamp(2rem, 5vw, 3.2rem);">The half nobody should have to think about</h1>
       <p class="lede">
-        Vora is one Docker container holding a .NET API, the built web client, FFmpeg and Comskip. It
-        scans your files, enriches them from whichever providers you enable, analyzes them for chapter
-        markers, transcodes on demand, and records live television — then gets out of the way.
+        Vora is one Docker container, or one Windows install, holding a .NET API, the built web client,
+        FFmpeg and Comskip. It scans your files, enriches them from whichever providers you enable,
+        analyzes them for chapter markers, transcodes on demand, and records live television — then
+        gets out of the way.
       </p>
 
       <div class="btn-row">
@@ -112,7 +114,9 @@ const providers = [
         <h2>Playlists in, guide out</h2>
         <p class="lede">
           IPTV playlists and EPG sources are configured independently, so one guide can cover several
-          providers and one provider can feed several playlists. Internet radio is set up the same way.
+          providers and one provider can feed several playlists. Xtream Codes logins and HDHomeRun
+          tuners sit alongside them, with the tuner's own Silicondust guide. Internet radio is set up the
+          same way.
         </p>
       </div>
 
@@ -166,7 +170,8 @@ const providers = [
           <p class="muted">
             Administrators keep the bulk path under Library Migration, which maps several Plex accounts
             onto several Vora profiles in one run. Either way it is watch state and ratings — media,
-            playlists and collections stay where they are.
+            playlists and collections stay where they are. Running it again un-watches what Plex has
+            since marked unwatched, and keeps what you have watched in Vora.
           </p>
         </div>
         <Shot src="admin/plex-import" url="vora.local/admin" alt="The Plex import tool in the Vora admin" />
@@ -214,8 +219,14 @@ const providers = [
 
       <div class="grid" style="margin-top: 3rem;">
         <Feature title="Hardware acceleration" icon="bolt">
-          NVENC and NVDEC with CUDA tone mapping, separate concurrency limits for GPU, CPU and background
-          transcodes, and a choice of tone-mapping algorithm.
+          NVIDIA (NVENC and NVDEC with CUDA tone mapping), Intel Quick Sync, AMD, and Rockchip boards
+          (new, being tested), with separate concurrency limits for GPU, CPU and background transcodes,
+          and a choice of tone-mapping algorithm.
+        </Feature>
+        <Feature title="Transcode workers" icon="grid">
+          Another machine, such as a PC with a better GPU, can run playback transcodes. The server still
+          decides everything, runs the transcode itself when no worker has a free slot, and carries a
+          stream on if its worker stops. Live TV, DVR, thumbnails and marker detection stay on the server.
         </Feature>
         <Feature title="Remote bandwidth limits" icon="sliders">
           Cap remote streams by bitrate and declare your upload speed; the ceiling adjusts as other remote
@@ -251,20 +262,22 @@ const providers = [
         </Feature>
         <Feature title="Backups" icon="clock">
           Scheduled zip backups with retention, restored atomically — a failed restore leaves nothing
-          half-applied.
+          half-applied. A Docker backup restores onto a Windows install, or the other way round, with
+          each library folder mapped to where it lives now.
         </Feature>
         <Feature title="Smart lists" icon="sliders">
-          Rule-based rows that feed everyone's home screen, plus rows for each viewer's favourite
-          channels and stations, new podcast episodes, recent albums and DVR recordings. Defaults can be
-          switched off or deleted, and restored in one click.
+          Rule-based rows, drawn from one library or several, that feed everyone's home screen, plus
+          rows for each viewer's favourite channels and stations, new podcast episodes, recent albums
+          and DVR recordings. Defaults can be switched off or deleted, and restored in one click.
         </Feature>
         <Feature title="Poster overlays" icon="film">
           Burn resolution, HDR and audio-format badges onto posters on a schedule, resolved from the best
           copy you have.
         </Feature>
-        <Feature title="Logs & tasks" icon="search">
-          A live log tail with runtime level overrides, and a task queue with real progress, per-task
-          cancellation, and work that picks up again after a restart.
+        <Feature title="Logs, tasks & storage" icon="search">
+          A live log tail with runtime level overrides; a task queue with real progress, per-task
+          cancellation, and work that picks up again after a restart; and a Storage page that shows
+          where the space goes, with the application and the PostgreSQL database apart.
         </Feature>
       </div>
 
@@ -334,8 +347,9 @@ const providers = [
           automatically on startup, and SignalR for live updates.
         </Feature>
         <Feature title="Hardware transcoding" icon="film">
-          FFmpeg in the container with NVENC, NVDEC and CUDA HDR-to-SDR tone mapping working out of the
-          box on any host running the NVIDIA Container Toolkit.
+          FFmpeg with NVIDIA, Intel Quick Sync and AMD encoding in Docker and on Windows, CUDA HDR-to-SDR
+          tone mapping on NVIDIA, and Rockchip boards on arm64. Vora tests each GPU it can see and falls
+          back to the CPU.
         </Feature>
         <Feature title="Subtitles done properly" icon="search">
           Image subtitles burn in; text subtitles extract to a content-keyed cache warmed after a scan,
@@ -343,7 +357,8 @@ const providers = [
         </Feature>
         <Feature title="Chapter analysis" icon="clock">
           Silence and black-frame detection clustered across a whole season produces intro, recap,
-          preview and credits markers — with a manual editor when it guesses wrong.
+          preview and credits markers — with a manual editor when it guesses wrong. Each library can
+          also look its markers up on TheIntroDB, first or instead.
         </Feature>
         <Feature title="One tuner budget" icon="tv">
           Live, timeshift and DVR all draw from the same concurrent-stream limit, so nothing quietly

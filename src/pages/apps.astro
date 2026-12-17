@@ -5,7 +5,7 @@ import Shot from '../components/Shot.astro';
 
 <Base
   title="Vora apps — Apple TV, Roku, Fire TV, Android TV, iPhone and web"
-  description="Vora on the web, on iPhone and iPad, on Apple TV, on an Android phone, on Android TV and through Android Auto. One library and one account, with an interface shaped for each screen."
+  description="Vora on the web, on Windows and Linux, on iPhone and iPad, on Apple TV, on an Android phone, on Android TV, Fire TV and Roku, and through Android Auto. One library and one account, with an interface shaped for each screen."
 >
   <section class="section section--tight">
     <div class="shell">
@@ -30,6 +30,7 @@ import Shot from '../components/Shot.astro';
         <a href="#phone">Android phone</a>
         <a href="#tv">Android TV</a>
         <a href="#auto">Android Auto</a>
+        <a href="#more">Desktop, Fire TV &amp; Roku</a>
         <a href="#next">Coming next</a>
       </nav>
     </div>
@@ -68,8 +69,8 @@ import Shot from '../components/Shot.astro';
           <h3 style="margin-top: 1rem;">Native, not a web page in a wrapper</h3>
           <p>
             Kotlin and Jetpack Compose throughout. Video plays through ExoPlayer with picture-in-picture
-            and Google Cast; audio keeps going in the background with proper lock-screen controls, a
-            sleep timer and an equalizer. Sign in once per server — several servers are fine — and the
+            and Google Cast; audio keeps going in the background with proper lock-screen, notification
+            and Bluetooth controls, Previous and Next included, a sleep timer and an equalizer. Sign in once per server — several servers are fine — and the
             profile picker remembers who you were.
           </p>
           <p class="note">
@@ -113,6 +114,10 @@ import Shot from '../components/Shot.astro';
             instead of a drawer, a focus ring on everything, and a hero that fills in the details of
             whatever the D-pad is currently sitting on. The live guide becomes a grid you can actually
             steer, and the player controls are built for a remote rather than adapted from touch.
+          </p>
+          <p>
+            To sign in, the TV finds Vora servers on your home network and shows a QR code; scan it and
+            approve the sign-in on your phone. Fire TV, Roku and Apple TV sign in the same way.
           </p>
         </div>
       </div>
@@ -209,7 +214,8 @@ import Shot from '../components/Shot.astro';
           <p>
             Written in Swift and SwiftUI so it behaves like a tvOS app: the focus engine lifts whatever
             you are on, and the live guide is a grid built for the remote. Music has the same Synth
-            visualizer and synced lyrics as the other living room clients.
+            visualizer and synced lyrics as the other living room clients. Sign in by scanning a QR code
+            with your phone, and the app finds servers on your home network by itself.
           </p>
           <p class="note">
             Out now on the
@@ -264,6 +270,29 @@ import Shot from '../components/Shot.astro';
     </div>
   </section>
 
+
+  <section class="surface" id="more">
+    <div class="shell">
+      <div class="spotlight spotlight--wide">
+        <div class="spotlight__body" style="max-width: 70ch;">
+          <span class="pill">Desktop, Fire TV &amp; Roku</span>
+          <h3 style="margin-top: 1rem;">The rest of the house</h3>
+          <p>
+            <strong>Vora Desktop</strong> for Windows and Linux is your server's own web client in a
+            window, with video played in mpv for real HDR output and audio passthrough. When Up Next
+            appears, <strong>Keep watching</strong> on its card stays with the episode.
+            <a href="https://github.com/axufuris/Vora.Desktop/releases/latest" rel="noopener">Download it from GitHub.</a>
+          </p>
+          <p>
+            <strong>Fire TV</strong> gets the same app as Android TV, from the Amazon Appstore.
+            <strong>Roku</strong> has an app of its own on the
+            <a href="https://channelstore.roku.com/details/243de173df931cd17978bf333f6bfacf:448780000c7862706faff8975d8f24db/vora" rel="noopener">Roku Streaming Store</a>.
+            Both sign in with a QR code approved on your phone.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="surface" id="next">
     <div class="shell">

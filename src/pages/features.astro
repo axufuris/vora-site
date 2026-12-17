@@ -46,7 +46,8 @@ const jump = [
           <h3 style="margin-top: 1rem;">Browse a collection that looks after itself</h3>
           <p>
             Each library opens on a mosaic of its own artwork with a live count of what is inside. Filter
-            and sort the grid, jump by letter, or switch to Collections and For You. Posters carry the
+            and sort the grid, jump by letter, browse shows by network, or switch to Collections and For
+            You. Posters carry the
             things you care about at a glance — 4K, Dolby Vision, HDR10, TrueHD, DTS, the TMDB score and
             the Rotten Tomatoes percentage.
           </p>
@@ -63,19 +64,27 @@ const jump = [
             episodes — each with its own still, air date, runtime and summary.
           </p>
           <p>
+            The backdrop can be the title's trailer, muted until you unmute it, here and in the Home
+            hero. Seasons have their own trailers and extras, and a season page plays the trailer that
+            fits how far you have got. Trailers stored with your files come first in the Extras row and
+            on <strong>Play trailer</strong>; ones that play from YouTube carry YouTube's mark.
+          </p>
+          <p>
             Vora analyses each file for silence and black frames and clusters the results across a whole
             season, so <strong>Skip Intro</strong>, <strong>Skip Recap</strong> and
             <strong>Skip Credits</strong> appear exactly when they should — and the seekbar paints the
             bands so you can see them coming. Each profile decides whether intros and credits skip on
             their own. Mid- and post-credits scenes never auto-skip; you get a
             <strong>Skip to Scene</strong> button instead, because skipping a stinger is not a
-            convenience. Markers can be edited by hand and locked so the next scan leaves them alone.
+            convenience. Markers can be edited by hand and locked so the next scan leaves them alone,
+            and a library can take its markers from TheIntroDB instead of, or before, detecting them.
           </p>
           <p>
             When an episode reaches its credits, <strong>Up Next</strong> shrinks what is still playing
             into a corner and counts down to the next one. If there is something left you want to see,
             move left onto the small picture and select it: the episode goes back to full screen and Up
-            Next waits until it ends.
+            Next waits until it ends. In the desktop app, <strong>Keep watching</strong> on the Up Next
+            card does the same.
           </p>
         </div>
         <Shot src="web/show-season" url="vora.local/shows" alt="A season detail page with cast rail and episode list" />
@@ -102,8 +111,9 @@ const jump = [
             Rather than assuming what a device can handle from its user agent, each client probes its own
             decoders and reports the result: which of H.264, HEVC, VP9 and AV1 actually decode; which of
             AAC, AC3, E-AC3, Opus, FLAC and MP3 it accepts; which containers it will open; how many audio
-            channels are available; whether the screen can render HDR10, HLG or Dolby Vision; and whether
-            the decoder is 10-bit or 8-bit.
+            channels are available; whether the screen can render HDR10, HLG or Dolby Vision, and which
+            Dolby Vision profiles it decodes; and whether the decoder is 10-bit or 8-bit. A Dolby Vision
+            file is judged by its own profile, so it only plays as Dolby Vision where the device can.
           </p>
           <p>
             Two details that matter in practice. Android only claims HEVC when both the 8-bit and 10-bit
@@ -167,6 +177,10 @@ const jump = [
             channel limit; a preference can only ever ask for less than the hardware can do, never more.
             The server can separately cap remote streams so someone watching from a hotel does not
             saturate your upload.
+          </p>
+          <p>
+            Each device also has its own <strong>Skip back</strong> and <strong>Skip forward</strong>
+            steps, 10 and 30 seconds unless you change them, and can ask before Back closes the app.
           </p>
           <p>
             An administrator picks the house priority between three profiles —
@@ -243,7 +257,8 @@ const jump = [
           <span class="pill">Live TV</span>
           <h3 style="margin-top: 1rem;">A guide built for actually watching television</h3>
           <p>
-            Bring your own IPTV playlists and EPG sources and Vora turns them into one grid: categories
+            Bring your own IPTV playlists, Xtream Codes logins, HDHomeRun tuners and EPG sources and Vora
+            turns them into one grid: categories
             with counts, region and resolution filters, channel search, favourites, and a preview window
             that plays the current programme while you keep browsing. Pause and rewind live TV, and
             schedule a recording for an episode or a whole series from inside the player.
@@ -251,6 +266,11 @@ const jump = [
           <p>
             Favourites belong to your profile rather than the device, so a channel you star on the
             television is already starred on your phone.
+          </p>
+          <p>
+            A channel starts after four seconds of video. A channel's own subtitles and broadcast closed
+            captions show up in the player's caption list, channel numbers keep their dot (7.1 stays
+            7.1), and logos come from the guide.
           </p>
         </div>
       </div>
@@ -320,6 +340,13 @@ const jump = [
             ListenBrainz. With AI playlists on, every song is also described by
             mood and energy, so you can browse the library by mood.
           </p>
+          <p>
+            <strong>Continue Listening</strong> picks a song up where you left it and carries on artist
+            and mood queues; on the Music page it keeps to music, and podcast episodes have a row of their
+            own. Lock-screen, notification and Bluetooth controls show the song, artist, album and cover,
+            in the web app as well as the native ones, and on Android they skip to the previous and next
+            track.
+          </p>
         </div>
         <Shot src="web/music-player-with-lyrics" url="vora.local/music" alt="The music player with time-synced lyrics" />
       </div>
@@ -351,8 +378,9 @@ const jump = [
         <div class="spotlight__body">
           <h3>Podcasts</h3>
           <p>
-            Search the directory, subscribe, and get new episodes as they land. Position is remembered
-            per episode and follows you between devices.
+            Search the directory, subscribe, and get new episodes as they land, each with its own
+            artwork. Position is remembered per episode and follows you between devices, and an episode
+            you are partway through waits in Continue Listening.
           </p>
         </div>
         <Shot src="web/podcast-player" url="vora.local/podcasts" alt="The podcast episode player" />
@@ -584,14 +612,15 @@ const jump = [
           <span class="pill">Personalize</span>
           <h3 style="margin-top: 1rem;">Your home screen, your palette</h3>
           <p>
-            Choose which rows appear on Home and in what order, reorder the navigation itself, and swap
-            the client to a different visual template. Templates can even be scheduled, so a seasonal look
+            Choose which rows appear on Home and in what order, reorder the navigation itself (the
+            Collections tabs follow the same order), and swap the client to a different visual template. Templates can even be scheduled, so a seasonal look
             arrives and leaves on its own.
           </p>
           <p>
             Home is not only films and shows. Your favourite channels and radio stations, new podcast
             episodes, the latest albums and your recent recordings each get a row of their own, and a row
-            with nothing in it stays out of the way.
+            with nothing in it stays out of the way. Each device picks whether Continue Watching shows
+            posters or wide tiles.
           </p>
         </div>
         <Shot src="web/customize-home-screen" url="vora.local" alt="The home screen row customizer" />
@@ -658,7 +687,7 @@ const jump = [
       <div class="doors">
         <a class="door" href="/apps/">
           <h3>See it on your devices</h3>
-          <p>Web, iPhone, iPad, Apple TV, Android phone, Android TV and Android Auto, screen by screen.</p>
+          <p>Web, desktop, iPhone, iPad, Apple TV, Android phone, Android TV, Fire TV, Roku and Android Auto, screen by screen.</p>
           <span>Every screen &rarr;</span>
         </a>
         <a class="door" href="/server/">

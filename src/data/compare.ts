@@ -82,8 +82,8 @@ export const areas: Area[] = [
     name: 'Running it',
     rows: [
       row('Where the server runs', '', ['p', 'Docker (x86-64, ARM64), unRAID and a Windows installer'], ['y', 'Windows, macOS, Linux, NAS, Docker'], ['y', 'Windows, macOS, Linux, NAS, Docker, ARM'], ['y', 'Windows, macOS, Linux, NAS, Docker'], ['p', 'Docker on Linux (x86-64, ARM64)']),
-      row('Hardware transcoding', '', ['y', 'NVIDIA, Intel and AMD'], ['pp', 'Intel, NVIDIA and Apple; AMD as is'], ['em', 'Intel, NVIDIA and AMD; Apple in beta'], ['y', 'Every major GPU vendor'], ['y', 'NVIDIA, Intel, AMD and Apple']),
-      row('Spare machines share transcoding', '', ['y', 'Built in, with a worker image'], ['n', 'Community add-on (ClusterPlex)'], ['b', 'OmniTranscode, in beta since Dec 2026'], ['n', 'Community add-on (rffmpeg)'], ['y', 'Built in, with transcode nodes']),
+      row('Hardware transcoding', '', ['y', 'NVIDIA, Intel and AMD; Rockchip being tested'], ['pp', 'Intel, NVIDIA and Apple; AMD as is'], ['em', 'Intel, NVIDIA and AMD; Apple in beta'], ['y', 'Every major GPU vendor'], ['y', 'NVIDIA, Intel, AMD and Apple']),
+      row('Spare machines share transcoding', '', ['y', 'Built in, with a worker image or a Windows worker installer'], ['n', 'Community add-on (ClusterPlex)'], ['b', 'OmniTranscode, in beta since Dec 2026'], ['n', 'Community add-on (rffmpeg)'], ['y', 'Built in, with transcode nodes']),
       row('Reaching it from outside', 'How a phone on mobile data finds your server', ['y', 'Opens the router port for you, or use your own reverse proxy; no relay'], ['y', 'Plex relay, no setup; relay is capped at 1–2 Mbps'], ['y', 'Opens the router port, or your own reverse proxy; no relay'], ['p', 'Your own reverse proxy or VPN'], ['p', 'Reverse proxy, or a Tailscale plugin (beta)']),
       row('Your own videos away from home', '', ['y', 'No extra pass needed'], ['pp', 'Or a Remote Watch Pass, $2.99 a month'], ['p', 'Free on web and TV apps; phone apps need Premiere'], ['y', 'Free'], ['y', 'Free']),
       row('Plugins', '', ['y', 'Plugin system, 38 built-in providers'], ['n', 'Retired; custom metadata providers only'], ['y', 'Built-in catalogue'], ['y', 'Open plugin repositories'], ['y', 'Go SDK and a community catalogue']),
@@ -111,8 +111,8 @@ export const areas: Area[] = [
     rows: [
       row('Direct play, remux or transcode, per device', '', ['y', 'Scores every version and track, and logs why'], ['y'], ['y'], ['y'], ['y', 'No automatic quality switching']),
       row('HDR to SDR tone mapping', '', ['y', 'On the GPU or the CPU'], ['pp'], ['em'], ['y'], ['y']),
-      row('Dolby Vision', '', ['y', 'Profile 5 tone-mapped; 7 and 8 fall back to HDR10'], ['p', '7 and 8 fall back to HDR10; no profile 5 tone mapping'], ['p', '7 and 8 fall back to HDR10; profile 5 in beta'], ['y', 'Profiles 5 and 8 tone-mapped'], ['y', 'Profile 7 converted to 8.1']),
-      row('Skip intro and credits', '', ['y', 'Also recaps, previews and post-credits scenes; editable markers'], ['pp', 'Intro and credits'], ['em', 'Intro detection; credits by plugin'], ['g', 'Detection by plugin'], ['y', 'Editable markers']),
+      row('Dolby Vision', '', ['y', 'Per profile: Dolby Vision where the player decodes it, else HDR10; profile 5 tone-mapped'], ['p', '7 and 8 fall back to HDR10; no profile 5 tone mapping'], ['p', '7 and 8 fall back to HDR10; profile 5 in beta'], ['y', 'Profiles 5 and 8 tone-mapped'], ['y', 'Profile 7 converted to 8.1']),
+      row('Skip intro and credits', '', ['y', 'Also recaps, previews and post-credits scenes; editable markers, or TheIntroDB'], ['pp', 'Intro and credits'], ['em', 'Intro detection; credits by plugin'], ['g', 'Detection by plugin'], ['y', 'Editable markers']),
       row('Scrub thumbnails', '', ['y'], ['y'], ['y'], ['y'], ['b']),
       row('Subtitle search', '', ['y', 'OpenSubtitles, for any profile'], ['pp', 'The server owner needs it'], ['g', 'OpenSubtitles plugin; searching from the player needs Premiere'], ['g', 'OpenSubtitles plugin'], ['y', 'Three providers, auto-sync, AI subtitles']),
       row('Chapters', '', ['n', 'Not in the players yet'], ['y'], ['y'], ['y'], ['p', 'Web only']),
@@ -187,7 +187,7 @@ export const apps: Row[] = [
 // Columns: Plex, Emby, Vora
 export const paywall: Row[] = [
   row('Your own videos away from home', '', ['pp', 'Or a Remote Watch Pass, $2.99 a month'], ['p', 'Free on web and TVs; phone apps need Premiere'], ['y']),
-  row('Hardware-accelerated transcoding', '', ['pp'], ['em'], ['y', 'NVIDIA, Intel and AMD']),
+  row('Hardware-accelerated transcoding', '', ['pp'], ['em'], ['y', 'NVIDIA, Intel and AMD; Rockchip being tested']),
   row('HDR to SDR tone mapping', '', ['pp'], ['em'], ['y', 'On the GPU or the CPU']),
   row('Skip intro and skip credits', '', ['pp', 'For the owner and the viewer'], ['em', 'Intro; credits by plugin'], ['y', 'Plus recaps, previews and post-credits scenes']),
   row('Live TV and recording', '', ['pp', 'Recording; watching is free'], ['em', 'Watching and recording'], ['y', 'Watching, pausing and recording']),
