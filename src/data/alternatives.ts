@@ -39,7 +39,7 @@ const sharedFaq = (name: string): Faq[] => [
   },
   {
     q: 'What do I need to run it?',
-    a: 'A computer or NAS that runs Docker, or an unRAID server, with PostgreSQL alongside. The install guide on this site walks through Docker Compose and unRAID, and a Windows version is coming.',
+    a: 'A computer or NAS that runs Docker, or an unRAID server, with PostgreSQL alongside. A Windows PC can run the Windows installer instead, with no Docker. The install guide on this site walks through Docker Compose, unRAID and Windows.',
   },
   {
     q: `Can I run Vora next to ${name} while I try it?`,
@@ -88,7 +88,7 @@ export const rivals: Rival[] = [
       'Skip intro and credits, subtitle search, single sign-on, LDAP and smart playlists come to Jellyfin through plugins. In Vora they are built in, alongside things Jellyfin does not do at all: podcasts, internet radio, a watchlist that sends requests to Radarr and Sonarr, and discovery beyond your own library.',
     ],
     stayIf:
-      'Jellyfin still suits you better if you want native installs on Windows, macOS and Linux, photo, book or comic libraries, offline downloads, SyncPlay, or open-source apps as well as an open-source server.',
+      'Jellyfin still suits you better if you want native installs on macOS and Linux, photo, book or comic libraries, offline downloads, SyncPlay, or open-source apps as well as an open-source server.',
     moveTitle: 'Try it next to Jellyfin',
     move:
       'Point Vora at the same media folders and let it scan. Vora keeps its own database, so Jellyfin carries on as it was while you compare the two on your own library.',
@@ -108,7 +108,7 @@ export const rivals: Rival[] = [
       'In Vora all of that is part of the free server. The server and web app are open source, and it adds a watchlist that sends requests to Radarr and Sonarr, single sign-on, and AI playlists and collections, with CarPlay and Android Auto included rather than unlocked.',
     ],
     stayIf:
-      'Emby still suits you better if you need native installs on Windows, macOS or a NAS, apps for Samsung and LG TVs, Xbox or PS4, or photo, book and comic libraries today.',
+      'Emby still suits you better if you need native installs on macOS or a NAS, apps for Samsung and LG TVs, Xbox or PS4, or photo, book and comic libraries today.',
     moveTitle: 'Try it next to Emby',
     move:
       'Point Vora at the same media folders and let it scan. Vora keeps its own database, so Emby carries on as it was while you compare the two on your own library.',

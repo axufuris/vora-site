@@ -81,7 +81,7 @@ export const areas: Area[] = [
     id: 'run',
     name: 'Running it',
     rows: [
-      row('Where the server runs', '', ['p', 'Docker (x86-64, ARM64) and unRAID; a Windows version is coming soon'], ['y', 'Windows, macOS, Linux, NAS, Docker'], ['y', 'Windows, macOS, Linux, NAS, Docker, ARM'], ['y', 'Windows, macOS, Linux, NAS, Docker'], ['p', 'Docker on Linux (x86-64, ARM64)']),
+      row('Where the server runs', '', ['p', 'Docker (x86-64, ARM64), unRAID and a Windows installer'], ['y', 'Windows, macOS, Linux, NAS, Docker'], ['y', 'Windows, macOS, Linux, NAS, Docker, ARM'], ['y', 'Windows, macOS, Linux, NAS, Docker'], ['p', 'Docker on Linux (x86-64, ARM64)']),
       row('Hardware transcoding', '', ['y', 'NVIDIA, Intel and AMD'], ['pp', 'Intel, NVIDIA and Apple; AMD as is'], ['em', 'Intel, NVIDIA and AMD; Apple in beta'], ['y', 'Every major GPU vendor'], ['y', 'NVIDIA, Intel, AMD and Apple']),
       row('Spare machines share transcoding', '', ['y', 'Built in, with a worker image'], ['n', 'Community add-on (ClusterPlex)'], ['b', 'OmniTranscode, in beta since Dec 2026'], ['n', 'Community add-on (rffmpeg)'], ['y', 'Built in, with transcode nodes']),
       row('Reaching it from outside', 'How a phone on mobile data finds your server', ['y', 'Opens the router port for you, or use your own reverse proxy; no relay'], ['y', 'Plex relay, no setup; relay is capped at 1–2 Mbps'], ['y', 'Opens the router port, or your own reverse proxy; no relay'], ['p', 'Your own reverse proxy or VPN'], ['p', 'Reverse proxy, or a Tailscale plugin (beta)']),
