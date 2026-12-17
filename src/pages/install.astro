@@ -20,8 +20,8 @@ const env = [
 ---
 
 <Base
-  title="Install Vora — Docker, docker compose, and Unraid"
-  description="Install the Vora media server with Docker or docker compose. PostgreSQL with pgvector, one container, optional NVIDIA, Intel, AMD or Rockchip GPU transcoding, amd64 and arm64 images, and an Unraid walkthrough."
+  title="Install Vora — Docker, docker compose, Unraid and Windows"
+  description="Install the Vora media server with Docker or docker compose, or with the Windows installer. PostgreSQL with pgvector, one container, optional NVIDIA, Intel, AMD or Rockchip GPU transcoding, amd64 and arm64 images, an Unraid walkthrough, and a Windows installer that updates itself."
 >
   <section class="section section--tight">
     <div class="shell">
@@ -35,6 +35,7 @@ const env = [
 
       <div class="btn-row">
         <a class="btn btn--primary" href={`${repo}/pkgs/container/vora-media-server`} rel="noopener">Docker image on GHCR</a>
+        <a class="btn btn--ghost" href="#windows">Windows installer</a>
         <a class="btn btn--ghost" href={repo} rel="noopener">Full README</a>
       </div>
     </div>
@@ -276,7 +277,39 @@ docker compose up -d vora`}</Code>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="windows">
+    <div class="shell">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Windows</span>
+          <h2>No Docker on Windows</h2>
+          <p class="lede">
+            On Windows 11 (23H2 or later) or Windows Server 2019 and later, run
+            <code>Vora-Server-Setup-X.Y.Z.exe</code> from the release on GitHub. It installs Vora and its own
+            PostgreSQL as Windows services that start with the PC, then opens on port 8080.
+          </p>
+          <ul class="checklist" style="margin-top: 1.5rem;">
+            <li><strong>Three questions</strong> — the port, Vora's own database or your PostgreSQL, and which account runs it.</li>
+            <li><strong>Media on a NAS</strong> — run Vora as a Windows user that can reach the share, and add libraries by UNC path (<code>\\nas\media\movies</code>), not a mapped drive letter.</li>
+            <li><strong>GPU transcoding</strong> — NVIDIA, Intel Quick Sync and AMD, as in Docker.</li>
+            <li><strong>Updates in one click</strong> — System Settings offers each new release; Vora saves a copy of the database, installs the signed update and restarts by itself. Or turn on automatic updates, which install overnight and wait while anyone is watching.</li>
+            <li><strong>Transcode workers</strong> — a second installer turns a gaming PC into a GPU worker that follows its server's version.</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={`${repo}/releases/latest`} rel="noopener">Download from GitHub</a>
+            <a class="btn btn--ghost" href={`${repo}#windows-installer`} rel="noopener">Windows in the README</a>
+          </div>
+        </div>
+
+        <Code label="silent install (PowerShell)">{`.\\Vora-Server-Setup-X.Y.Z.exe /VERYSILENT /SUPPRESSMSGBOXES /PORT=8080
+
+# Uninstall, keeping your data
+& "C:\\Program Files\\Vora\\unins000.exe" /VERYSILENT`}</Code>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
     <div class="shell">
       <div class="cta-band">
         <h2>Something not working?</h2>
