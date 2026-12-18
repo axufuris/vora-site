@@ -260,15 +260,21 @@ Vora__PluginSettings__openai_recommendations__is_enabled: "true"`}</Code>
           <span class="eyebrow">Unraid</span>
           <h2>Community Applications</h2>
           <p class="lede">
-            Add both containers from a manual template with the Network Type set to the same custom
-            bridge, so Vora can resolve Postgres by container name.
+            Search for <strong>Vora</strong> under <strong>Apps</strong>. Vora needs PostgreSQL with
+            pgvector, so install the <strong>pgvector</strong> app first, name its container
+            <code>vora-postgres</code>, and put both on the same custom network so Vora can reach the
+            database by name.
           </p>
           <ul class="checklist" style="margin-top: 1.5rem;">
+            <li><strong>One network for both</strong> — add it under Settings &rarr; Docker (the template expects <code>vora</code>) and choose it as the Network Type on pgvector and on Vora.</li>
+            <li><strong>Database Connection</strong> — the template points at <code>vora-postgres</code>; set the database, user and password you gave the pgvector app.</li>
+            <li><strong>JWT Secret Key</strong> — fill it with a long random string before the first start.</li>
             <li><strong>Leave Postgres unmapped</strong> — keeping the database off the LAN is safer, and Vora reaches it over the internal network.</li>
             <li><strong>PUID 99 / PGID 100</strong> — Unraid's <code>nobody:users</code>, which already own everything under <code>/mnt/user</code>.</li>
             <li><strong>TV App Discovery</strong> — keep the template's UDP port <code>7360</code> so the TV apps can find the server on your network.</li>
             <li><strong>Media read-only</strong> — set each library path to Access Mode <em>Read Only</em>.</li>
             <li><strong>For GPU transcoding</strong> — for NVIDIA, install the Nvidia-Driver plugin and set Extra Parameters to <code>--runtime=nvidia</code>; for Intel or AMD, add the Device <code>/dev/dri</code>. Nothing else is required.</li>
+            <li><strong>A second box with a GPU?</strong> Install <strong>Vora-Transcode-Worker</strong> from Apps on it, give it the server's address and the join token set on the Vora container, and keep both on the same version.</li>
           </ul>
           <div class="btn-row">
             <a class="btn btn--ghost" href={`${repo}#unraid`} rel="noopener">Unraid template values</a>

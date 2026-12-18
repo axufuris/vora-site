@@ -1,4 +1,8 @@
 {
+  "admin/access-templates": {
+    "w": 1770,
+    "h": 990
+  },
   "admin/ai-usage": {
     "w": 1769,
     "h": 988
@@ -46,6 +50,10 @@
   "admin/smart-list-management": {
     "w": 1771,
     "h": 988
+  },
+  "admin/users-and-access": {
+    "w": 1770,
+    "h": 990
   },
   "appletv/album": {
     "w": 1920,
