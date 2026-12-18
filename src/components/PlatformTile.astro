@@ -1,0 +1,55 @@
+---
+export interface Icon {
+  d: string;
+  stroke?: boolean;
+}
+
+interface Props {
+  name: string;
+  kicker: string;
+  icon: Icon;
+  href?: string;
+}
+
+const { name, kicker, icon, href } = Astro.props;
+---
+
+<li>
+  {href ? (
+    <a class="platform" href={href} rel="noopener">
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill={icon.stroke ? 'none' : 'currentColor'}
+        stroke={icon.stroke ? 'currentColor' : undefined}
+        stroke-width={icon.stroke ? 2 : undefined}
+        stroke-linecap={icon.stroke ? 'round' : undefined}
+        stroke-linejoin={icon.stroke ? 'round' : undefined}
+      >
+        <path d={icon.d} />
+      </svg>
+      <span>
+        <span class="platform__kicker">{kicker}</span>
+        <span class="platform__name">{name}</span>
+      </span>
+    </a>
+  ) : (
+    <div class="platform platform--soon">
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill={icon.stroke ? 'none' : 'currentColor'}
+        stroke={icon.stroke ? 'currentColor' : undefined}
+        stroke-width={icon.stroke ? 2 : undefined}
+        stroke-linecap={icon.stroke ? 'round' : undefined}
+        stroke-linejoin={icon.stroke ? 'round' : undefined}
+      >
+        <path d={icon.d} />
+      </svg>
+      <span>
+        <span class="platform__kicker">{kicker}</span>
+        <span class="platform__name">{name}</span>
+      </span>
+    </div>
+  )}
+</li>

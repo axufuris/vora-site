@@ -1,8 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Code from '../components/Code.astro';
+import { latestRelease, serverRepo, serverInstaller, workerInstaller } from '../data/releases';
 
 const repo = 'https://github.com/axufuris/VoraMediaServer';
+const release = await latestRelease(serverRepo);
+const serverSetup = release.asset(serverInstaller);
+const workerSetup = release.asset(workerInstaller);
 
 const tags = [
   ['latest', 'The newest stable release. Recommended.'],
@@ -35,13 +39,13 @@ const env = [
 
       <div class="btn-row">
         <a class="btn btn--primary" href={`${repo}/pkgs/container/vora-media-server`} rel="noopener">Docker image on GHCR</a>
-        <a class="btn btn--ghost" href="#windows">Windows installer</a>
+        <a class="btn btn--ghost" href="#windows">Windows server installer</a>
         <a class="btn btn--ghost" href={repo} rel="noopener">Full README</a>
       </div>
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section class="section section--alt" id="docker">
     <div class="shell">
       <div class="section-head">
         <span class="eyebrow">Quick start</span>
@@ -253,7 +257,7 @@ Vora__PluginSettings__openai_recommendations__is_enabled: "true"`}</Code>
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section class="section section--alt" id="unraid">
     <div class="shell">
       <div class="split split--reverse">
         <div>
@@ -305,7 +309,8 @@ docker compose up -d vora`}</Code>
           <h2>No Docker on Windows</h2>
           <p class="lede">
             On Windows 11 (23H2 or later) or Windows Server 2019 and later, run
-            <code>Vora-Server-Setup-X.Y.Z.exe</code> from the release on GitHub. It installs Vora and its own
+            the server installer, <code>{serverSetup?.name ?? 'Vora-Server-Setup-X.Y.Z.exe'}</code>, from the button below.
+            It installs Vora and its own
             PostgreSQL as Windows services that start with the PC, then opens on port 8080.
           </p>
           <ul class="checklist" style="margin-top: 1.5rem;">
@@ -318,7 +323,8 @@ docker compose up -d vora`}</Code>
             <li><strong>Transcode workers</strong> — a second installer turns a gaming PC into a GPU worker that follows its server's version.</li>
           </ul>
           <div class="btn-row">
-            <a class="btn btn--primary" href={`${repo}/releases/latest`} rel="noopener">Download from GitHub</a>
+            <a class="btn btn--primary" href={serverSetup?.url ?? release.page} rel="noopener">{serverSetup ? `Download ${serverSetup.name}` : 'Download the server installer'}</a>
+            <a class="btn btn--ghost" href={workerSetup?.url ?? release.page} rel="noopener">Transcode worker installer</a>
             <a class="btn btn--ghost" href={`${repo}#windows-installer`} rel="noopener">Windows in the README</a>
           </div>
         </div>
