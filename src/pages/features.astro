@@ -380,7 +380,9 @@ const jump = [
           <p>
             Search the directory, subscribe, and get new episodes as they land, each with its own
             artwork. Position is remembered per episode and follows you between devices, and an episode
-            you are partway through waits in Continue Listening.
+            you are partway through waits in Continue Listening. Many hosts send their audio through a
+            chain of tracking addresses; when one of those links is down, Vora skips it and the episode
+            still plays.
           </p>
         </div>
         <Shot src="web/podcast-player" url="vora.local/podcasts" alt="The podcast episode player" />
@@ -561,7 +563,8 @@ const jump = [
           </p>
           <p>
             From the viewer's side it just reads as status on the title they wanted: <em>Request
-            pending</em>, then <em>Downloading</em>, then <em>Available in library</em> — and an email
+            pending</em> while it waits for approval, then <em>Requested</em> once it is on its way, then
+            <em>Available in library</em> — and an email
             when it lands, if the server sends mail.
           </p>
           <div class="btn-row">

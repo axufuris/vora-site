@@ -51,7 +51,7 @@ const providers = [
         src="admin/dashboard"
         url="vora.local/admin"
         alt="The Vora admin dashboard showing live streams, CPU, memory, bandwidth and library status"
-        caption="Live activity, system health and every library at a glance — refreshed over SignalR, not on a page reload"
+        caption="Live activity, system health and every library at a glance, with the memory the server and PostgreSQL each hold — refreshed every few seconds, without reloading the page"
       />
     </div>
   </section>
@@ -139,7 +139,7 @@ const providers = [
             becomes a request. No separate request app for your household to learn.
           </p>
           <p>
-            Per user you decide whether they can request at all and whether their requests auto-approve.
+            Per account, or once for everyone on an access template, you decide whether they can request at all and whether their requests auto-approve.
             Everything else lands in the <strong>Request Queue</strong>, split into Pending, Processing and
             Available, where you can override the quality profile before sending it on. Requests for the
             same title merge, and when the file finally arrives and matches, the requesters get an email.
@@ -175,6 +175,50 @@ const providers = [
           </p>
         </div>
         <Shot src="admin/plex-import" url="vora.local/admin" alt="The Plex import tool in the Vora admin" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="accounts">
+    <div class="shell">
+      <div class="spotlight">
+        <div class="spotlight__body">
+          <span class="pill">Accounts</span>
+          <h3 style="margin-top: 1rem;">Twenty people, one page</h3>
+          <p>
+            Users &amp; Access is a table rather than a wall of cards. Search by name, email or profile
+            name; filter by role, by whether an account is turned on, by a library it can see, by how it
+            signs in or by its template; sort by name, last active or email. Tick a few rows to turn them
+            off, back on, or delete them.
+          </p>
+          <p>
+            Click an account and a panel opens beside the table: what it can reach, its profiles, the
+            devices it last signed in on, and the account itself — set a password, email a reset link,
+            turn it off or delete it. A turned-off account keeps its profiles and history but can't sign
+            in, and a device already signed in to it stops working on its next request.
+          </p>
+        </div>
+        <Shot src="admin/users-and-access" url="vora.local/admin/users" alt="Users and Access: a searchable, filterable table of accounts with each one's template, libraries and features" />
+      </div>
+
+      <div class="spotlight spotlight--reverse">
+        <div class="spotlight__body">
+          <h3>Set access once, as a template</h3>
+          <p>
+            An access template holds what an account can reach: libraries, channel lists, requests and
+            whether they approve themselves, AI recommendations, DVR and its quota, pausing live TV, and
+            adding podcast feeds. Put accounts on one and they follow it, so changing the template
+            changes everyone on it.
+          </p>
+          <p>
+            Make one the default and every new account starts on it, however it arrives: open sign-up,
+            an invitation, Add user, or a first sign-in through your identity provider. Add user and each
+            invitation can pick a different template. Change one account's access by hand and it comes
+            off its template — the page says so before you save.
+          </p>
+          <p class="muted">The accounts table and access templates arrive in the next Vora release.</p>
+        </div>
+        <Shot src="admin/access-templates" url="vora.local/admin/users/templates" alt="Access templates: Family as the default for new accounts, with Friends, Guest and Kids, each showing its libraries, features and how many accounts are on it" />
       </div>
     </div>
   </section>
