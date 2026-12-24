@@ -2,50 +2,51 @@ AMAZON APPSTORE — Fire TV listing (Appstore console > the app > Store listing)
 Plain text only: HTML fails Amazon's testing. Limits are Amazon's.
 Fire TV shows the short description; the long description shows on the website.
 
+Rewritten 2026-12-24 after the 1.7.0 rejection (third-party content, streaming from third-party sources). Keep it that way:
+- Never name IPTV, M3U, Xtream Codes, streaming services, internet radio stations, or any other media server.
+- Say plainly that Vora contains no content and plays only what the viewer keeps on their own server.
+- Screenshots show public-domain or Creative Commons titles only (no commercial posters, no channel guides of real channels, no commercial songs or podcasts).
+
 DISPLAY TITLE (optional change, the listing is "Vora" today)
-Vora: Home Media Streaming
+Vora: Home Media Player
 
 SHORT DESCRIPTION (max about 1,200 characters; shown on Fire TV)
-Stream your own movies, TV shows, music and live TV from your Vora Media Server at home. Vora brings your personal media collection to Fire TV with full-screen artwork, Continue Watching and personalized recommendations, plus synced lyrics, podcasts, thousands of internet radio stations, and live TV with a program guide from HDHomeRun tuners or your IPTV service (M3U and Xtream Codes). Every person in the house gets their own profile, with PINs and rating limits for the kids. No ads, and no account with us. Vora needs a Vora Media Server: run your own (free, on Docker or unRAID) or sign in to one shared with you. Learn more at getvora.net.
+Vora plays the movies, TV shows, music and home videos you keep on your own Vora Media Server, the server you run on a computer or NAS at home. Browse your collection with full-screen artwork, pick up where you left off with Continue Watching, and get recommendations built from what each profile watches. Play your music with synced lyrics and follow your podcasts. Every person in the house gets their own profile, with PINs, rating limits and viewing hours for the kids. No ads, and no account with us. Vora contains no movies, shows or music of its own and sells none: it plays only the files on your server. Vora needs a Vora Media Server: run your own (free, on Docker or unRAID) or sign in to one a family member shares with you. Learn more at getvora.net.
 
 PRODUCT FEATURE BULLETS (3 to 5, one per line)
-Stream movies, TV shows, music, podcasts and radio from your own home media server
-Live TV with a program guide, recording and IPTV support (M3U and Xtream Codes)
-Personalized recommendations, Continue Watching and a watchlist for every profile
-Synced lyrics, playlists, smart playlists and daily, mood and artist mixes
+Play the movies, TV shows, music and home videos on your own home media server
+Continue Watching, a watchlist and recommendations for every profile
+A music player with synced lyrics, playlists and mixes
 Profiles with PINs, rating limits and viewing hours for the kids
+No ads, no account with us, and no content of its own: it plays your files
 
 LONG DESCRIPTION (max 4000)
-Vora streams your own media collection to the biggest screen in the house. Connect to your Vora Media Server at home and enjoy your movies, TV shows, music, podcasts, internet radio and live TV on Fire TV. No ads, and no account with us.
+Vora plays your own media collection on the biggest screen in the house. Connect to your Vora Media Server at home and enjoy your movies, TV shows, music, home videos and podcasts on Fire TV. No ads, and no account with us.
 
-Your files stay on your own computer or NAS. The Vora Media Server is free to run there, and Vora streams from it to every TV in the house.
+Your files stay on your own computer or NAS. The Vora Media Server is free to run there, and Vora plays from it on every TV in the house. Vora contains no movies, shows or music of its own and does not sell or supply any: it plays only the files on the server you sign in to.
 
 HOW PEOPLE USE VORA
 - Movie night: browse your library with full-screen artwork and press play.
 - Pick up where you left off: Continue Watching follows you from the living room to the bedroom TV, your phone and your tablet.
 - For the kids: give each child a profile with a PIN, rating limits and viewing hours.
-- Live TV without cable: watch and record channels from an antenna tuner or your IPTV service.
-- Music for the room: play an album, a mix or a radio station with the lyrics on screen.
+- Family memories: play the home videos you keep on your server.
+- Music for the room: play an album, a playlist or a mix with the lyrics on screen.
 
 MOVIES & TV
-- Detail pages with cast, trailers, ratings and collections
+- Detail pages with cast, ratings and collections, plus the trailers and extras you keep beside your files or the official trailer on YouTube, played in YouTube's own player
 - Personalized recommendations in For You, built from what each profile watches
-- A watchlist, including titles you don't own yet
-- Discover what's trending, what's on streaming services and what's in cinemas, plus a release calendar
-- Skip intros and credits, and search for subtitles from the player
+- A watchlist for every profile
+- Skip intros and credits, and choose subtitles and audio tracks from the player
 - Each title plays in the best format your Fire TV supports
 
-MUSIC, PODCASTS & RADIO
+MUSIC & PODCASTS
 - A full music player with synced lyrics
 - Playlists, smart playlists, and daily, mood and artist mixes
-- Subscribe to podcasts and pick up where you left off
-- Thousands of internet radio stations
+- Follow podcasts and pick up where you left off
 
-LIVE TV & DVR, WITH IPTV SUPPORT
-- Live TV from HDHomeRun tuners and IPTV playlists (M3U and Xtream Codes)
-- A full program guide with channel logos and favorite channels
-- Pause and rewind live TV
-- Record episodes or whole series and watch the recordings anywhere
+ANTENNA TV
+- Watch and record over-the-air channels from an HDHomeRun antenna tuner on your home network
+- A program guide, pause and rewind, and recordings you can watch anywhere
 
 FOR THE WHOLE HOUSEHOLD
 - Multiple profiles, each with its own Continue Watching and recommendations
@@ -54,7 +55,10 @@ FOR THE WHOLE HOUSEHOLD
 - Several color themes to match your style
 
 WHAT YOU NEED
-Vora is the app for Vora Media Server, a self-hosted personal media server for media streaming at home and away. Run your own server (free, on Docker or unRAID) or sign in to one that a friend or family member shares with you. Learn more at https://getvora.net.
+Vora is the app for Vora Media Server, a self-hosted personal media server for your own files at home and away. Run your own server (free, on Docker or unRAID) or sign in to one that a friend or family member shares with you. Learn more at https://getvora.net.
 
 KEYWORDS (comma separated)
-media server, home media server, media streaming, personal media, self-hosted, live TV, IPTV, M3U, DVR, TV tuner, music player, lyrics, podcasts, internet radio, movies, TV shows, recommendations, parental controls
+media server, home media server, media player, personal media, self-hosted, home videos, movies, TV shows, music player, lyrics, podcasts, HDHomeRun, antenna TV, DVR, recommendations, parental controls, profiles
+
+TESTING INSTRUCTIONS FOR THE REVIEWER (Appstore console > the app > App testing instructions)
+Vora is a player for a self-hosted media server and contains no content of its own. To test it, enter the server address, email and password from the credentials field on the Vora sign-in screen. The test account sees only public-domain and Creative Commons titles that we placed on our own test server, for example Night of the Living Dead (1968) and Flash Gordon (1954). Live TV, radio and Discover are turned off for this account. Vora never downloads or converts anything from third-party sources. Every movie, show and song it plays comes from the server the user signs in to; the only other things it plays are podcasts, from each publisher's public feed as in any podcast app, and official trailers in YouTube's own player.
