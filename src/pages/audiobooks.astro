@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import Feature from '../components/Feature.astro';
+import LibrarySetup from '../components/LibrarySetup.astro';
+import AdminSwitches from '../components/AdminSwitches.astro';
+import ReadingFigure from '../components/ReadingFigure.astro';
+import ReadingDoors from '../components/ReadingDoors.astro';
+
+const layout = `Author Name/
+  Single Title/
+    Single Title.m4b
+  Series Name/
+    1 - First Title/
+      Chapter 01.mp3
+      Chapter 02.mp3
+    2 - Second Title/
+      Second Title.m4b`;
+---
+
+<Base
+  title="Audiobooks — a self-hosted audiobook server in Vora"
+  description="Play your own audiobooks with Vora: chapters, speed for each book, bookmarks, sleep timer and a place that follows you from phone to TV. M4B, MP3, FLAC and more, free and self-hosted. How to add the library and what to turn on."
+>
+  <section class="section section--tight">
+    <div class="shell">
+      <div class="spotlight">
+        <div class="spotlight__body">
+          <span class="eyebrow">Audiobooks</span>
+          <h1 style="font-size: clamp(2rem, 5vw, 3.2rem);">Your audiobooks, at the right place</h1>
+          <p class="lede">
+            Start a book on your phone, go on in the living room, and finish it at your desk. Vora keeps
+            the place, the speed and the bookmarks for each person in the house.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#setup">Add the library</a>
+            <a class="btn btn--ghost" href="#admin">What to turn on</a>
+          </div>
+        </div>
+        <ReadingFigure kind="audiobook" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="shell">
+      <div class="section-head">
+        <h2>What you get</h2>
+        <p class="lede">
+          Audiobooks have a library and a player of their own, in the web app and in the apps for
+          Android, Fire TV, iPhone, iPad, Apple TV and Roku.
+        </p>
+      </div>
+      <div class="grid">
+        <Feature title="A seek bar for the chapter" icon="sliders">
+          The bar covers the chapter you are in, so a ten-hour book is easy to move around in. The time
+          left in the whole book is shown under it. Many MP3 files play as one book.
+        </Feature>
+        <Feature title="Speed for each book" icon="bolt">
+          From 0.5× to 3.5×, remembered for each book and for each person.
+        </Feature>
+        <Feature title="Bookmarks and history" icon="clock">
+          Bookmarks can carry a note. Listening history keeps when you started and finished, also when
+          you listen to a book again.
+        </Feature>
+        <Feature title="Sleep timer" icon="clock">
+          Stop after a while, or at the end of the chapter.
+        </Feature>
+        <Feature title="Clearer speech" icon="music">
+          On the web and Android, skip long silences and make quiet voices louder. After a break the book
+          goes back a few seconds, and further the longer you were away.
+        </Feature>
+        <Feature title="Series, authors and narrators" icon="grid">
+          Browse by any of them. When a book ends, the web, Android and Roku players offer the next one
+          in its series.
+        </Feature>
+        <Feature title="Read along" icon="search">
+          Have the ebook too? Follow the words on the page while the book plays, or read on where you
+          stopped listening. More on the <a href="/ebooks/#read-along">ebooks page</a>.
+        </Feature>
+        <Feature title="Also in the car" icon="cast">
+          Android Auto shows your audiobooks and picks up where you were.
+        </Feature>
+        <Feature title="Want to Listen" icon="users">
+          Keep a list of what comes next. With a request server connected, people can ask for books
+          that aren't in the library yet.
+        </Feature>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="setup">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">Set it up</span>
+        <h2>Add an audiobook library</h2>
+        <p class="lede">
+          Vora plays M4B, M4A, MP3, FLAC, OGG, Opus, AAC, WMA and WAV. What an app can't play by itself,
+          the server converts while it plays.
+        </p>
+      </div>
+      <LibrarySetup type="Audiobooks" folder="audiobooks" layout={layout}>
+        <Fragment slot="layout">
+          One folder for each book works best. Tags inside the files come first, and the folder names
+          fill in what is missing. <code>CD 1</code> and <code>CD 2</code> folders become one book.
+        </Fragment>
+        <Fragment slot="add">
+          Chapters come from the file, from a <code>.cue</code> beside it, or from one file for each chapter.
+        </Fragment>
+      </LibrarySetup>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="admin">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">For the admin</span>
+        <h2>What to turn on, and what to download</h2>
+        <p class="lede">
+          Listening needs nothing extra. Covers come from your files, and Open Library and Audnexus fill in details
+          without a key. The rest is up to you.
+        </p>
+      </div>
+      <AdminSwitches rows={[
+        ['Read-along', 'Admin → Read-Along', 'Off until you turn it on. Vora listens to each audiobook that also has an ebook, once, which keeps the processor busy for a while. It waits while someone is watching. The speech model (60 MB for the standard one) downloads itself the first time.'],
+        ['Requests', 'Requests → Request Servers', 'Connect Chaptarr or LazyLibrarian. You choose who may ask, as with films.'],
+        ['Age limits', 'The library\'s settings, and each profile', 'A profile with an age limit sees no unrated books, unless you give the library a default rating.'],
+      ]} />
+    </div>
+  </section>
+
+  <ReadingDoors />
+</Base>

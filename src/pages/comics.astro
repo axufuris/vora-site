@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Feature from '../components/Feature.astro';
+import LibrarySetup from '../components/LibrarySetup.astro';
+import AdminSwitches from '../components/AdminSwitches.astro';
+import ReadingFigure from '../components/ReadingFigure.astro';
+import ReadingDoors from '../components/ReadingDoors.astro';
+
+const layout = `Series Name (2016)/
+  Series Name 001.cbz
+  Series Name 002.cbz
+  Series Name Annual 01.cbz
+Another Series (2020)/
+  Another Series v01.cbz`;
+---
+
+<Base
+  title="Comics and manga — a self-hosted comic server in Vora"
+  description="Read your own comics and manga with Vora: CBZ, CBR, CB7, CBT and PDF, with two-page spreads, right-to-left reading, webtoons and Guided View from panel to panel, on the web, phone, tablet and TV. Free and self-hosted."
+>
+  <section class="section section--tight">
+    <div class="shell">
+      <div class="spotlight">
+        <div class="spotlight__body">
+          <span class="eyebrow">Comics and manga</span>
+          <h1 style="font-size: clamp(2rem, 5vw, 3.2rem);">Page by page, or panel by panel</h1>
+          <p class="lede">
+            Read on a phone without pinching, or from the sofa with a remote. Guided View moves from one
+            panel to the next, and your place follows you to every screen.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#setup">Add the library</a>
+            <a class="btn btn--ghost" href="#admin">What to turn on</a>
+          </div>
+        </div>
+        <ReadingFigure kind="comic" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="shell">
+      <div class="section-head">
+        <h2>What you get</h2>
+        <p class="lede">
+          A library and a reader for comics, in the web app and in the apps for Android, Fire TV, iPhone,
+          iPad, Apple TV and Roku.
+        </p>
+      </div>
+      <div class="grid">
+        <Feature title="Guided View" icon="search">
+          Vora finds the panels on each page and shows them one at a time. When it isn't sure, it shows
+          the whole page. An admin can correct the panels in the web app.
+        </Feature>
+        <Feature title="One page, two, or a strip" icon="grid">
+          Single pages, spreads, right-to-left manga, and one long scroll for webtoons. Tall strips open
+          as a webtoon by themselves.
+        </Feature>
+        <Feature title="Series in order" icon="film">
+          Runs, annuals, specials and collected editions sit in one series. Read opens the issue
+          that is next.
+        </Feature>
+        <Feature title="Story arcs, characters, creators" icon="users">
+          Browse by any of them, or by publisher. A story arc lists its issues in reading order.
+        </Feature>
+        <Feature title="Read aloud" icon="music">
+          On the web, Vora can read the speech balloons out loud, mark the one it is at and turn the page.
+          It runs on your server and speaks English.
+        </Feature>
+        <Feature title="Missing issues" icon="clock">
+          With a comic source or a request server connected, a series shows the issues you don't have, and
+          people can ask for them.
+        </Feature>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="setup">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">Set it up</span>
+        <h2>Add a comic library</h2>
+        <p class="lede">
+          Vora reads CBZ, CBR, CB7, CBT and PDF. The pages are resized for each screen, so a large scan
+          opens quickly on a phone too.
+        </p>
+      </div>
+      <LibrarySetup type="Comics" folder="comics" layout={layout}>
+        <Fragment slot="layout">
+          A folder for each series, with the year it started, and the number in the file name. A
+          <code>ComicInfo.xml</code> inside the file wins over the name.
+        </Fragment>
+      </LibrarySetup>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="admin">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">For the admin</span>
+        <h2>What to turn on, and what to download</h2>
+        <p class="lede">
+          Reading needs nothing extra. Guided View works right away. For descriptions, creators and
+          story arcs that aren't in your files, add a comic source.
+        </p>
+      </div>
+      <AdminSwitches rows={[
+        ['Details from the web', 'Admin → Plugins', 'Add a free <a href="https://metron.cloud" rel="noopener">Metron</a> token or a <a href="https://comicvine.gamespot.com/api" rel="noopener">Comic Vine</a> key. Without one, Vora uses what is in your files.'],
+        ['Read aloud', 'Admin → Read-Along', 'Press <em>Download</em> twice: for the comic text reader (31 MB) and for Vora\'s voices (330 MB). Neither downloads by itself. Without the voices, the browser\'s own voice reads.'],
+        ['Reading apps', 'Webhooks & API Keys → Reading Apps', 'Turn on <em>Allow reading apps</em> to open your comics in other apps over OPDS. To fetch whole files, an account also needs <em>Allow book downloads</em>.'],
+        ['Requests', 'Requests → Request Servers', 'Connect Kapowarr or Mylar3.'],
+        ['Age limits', 'The library\'s settings, and each profile', 'A profile with an age limit sees no unrated comics, unless you give the library a default rating.'],
+      ]} />
+    </div>
+  </section>
+
+  <ReadingDoors />
+</Base>

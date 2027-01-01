@@ -1,0 +1,48 @@
+---
+import Code from './Code.astro';
+
+interface Props {
+  /** The name of the type in the admin area's list. */
+  type: string;
+  folder: string;
+  /** One example of a folder layout, as plain text. */
+  layout: string;
+}
+const { type, folder, layout } = Astro.props;
+---
+
+<div class="steps">
+  <div class="step">
+    <div>
+      <h3>Give Vora the folder</h3>
+      <p>
+        In Docker, mount it beside your films and shows. Read-only is enough. On Windows there is
+        nothing to mount. Keep each kind in a folder of its own.
+      </p>
+      <Code label="docker-compose.yml">{`volumes:
+  - /mnt/media/${folder}:/media/${folder}:ro`}</Code>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>Check the layout</h3>
+      <p><slot name="layout" /></p>
+      <Code label={`/media/${folder}`}>{layout}</Code>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>Add the library</h3>
+      <p>
+        Open <strong>Libraries</strong> in the admin area, add a library, pick the type{' '}
+        <strong>{type}</strong> and choose the folder. The first scan starts filling it.
+        <slot name="add" />
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* A long line in a code block scrolls inside it instead of widening the page. */
+  .step { grid-template-columns: auto minmax(0, 1fr); }
+</style>

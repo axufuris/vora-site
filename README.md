@@ -33,6 +33,9 @@ src/
     features.astro            the full app feature tour
     apps.astro                web / Android phone / Android TV / Android Auto
     server.astro              administration, plugins, ops, architecture
+    audiobooks.astro          audiobooks: what Vora does, adding the library, what an admin turns on
+    ebooks.astro              the same for ebooks, with read-along
+    comics.astro              the same for comics
     install.astro             docker compose, tags, env vars, GPU, Unraid
     compare.astro             Vora next to Plex, Emby, Jellyfin and Silo (data in data/compare.ts)
     404.astro

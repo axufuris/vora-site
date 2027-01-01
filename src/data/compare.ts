@@ -102,7 +102,7 @@ export const areas: Area[] = [
       row('Live TV', '', ['y', 'Tuners and IPTV'], ['p', 'Tuners only, no IPTV'], ['em', 'Tuners and IPTV'], ['y', 'Tuners and IPTV'], ['n', 'Ruled out by design']),
       row('Home videos', '', ['y', 'Own library type, posters from frames'], ['y'], ['y'], ['y'], ['p', 'Unmatched items only']),
       row('Photos', '', ['s', 'Photo libraries are coming'], ['y'], ['y'], ['y'], ['n']),
-      row('Books, comics and audiobooks', '', ['s', 'Books, comics and audiobooks are coming'], ['p', 'Audiobooks through a music library'], ['y', 'Web reader for books and comics'], ['y', 'Books and comics; audiobooks partly'], ['b', 'Audiobooks, ebooks and comics']),
+      row('Books, comics and audiobooks', '', ['y', 'A library, player and reader for each'], ['p', 'Audiobooks through a music library'], ['y', 'Web reader for books and comics'], ['y', 'Books and comics; audiobooks partly'], ['b', 'Audiobooks, ebooks and comics']),
     ],
   },
   {
