@@ -1,0 +1,31 @@
+---
+interface Props {
+  alt?: boolean;
+}
+const { alt = false } = Astro.props;
+const kinds = [
+  { href: '/audiobooks/', name: 'Audiobooks', text: 'Chapters, speed for each book, bookmarks and a sleep timer.' },
+  { href: '/ebooks/', name: 'Ebooks', text: 'A reader on every screen, with highlights, notes and read-along.' },
+  { href: '/comics/', name: 'Comics', text: 'Pages, spreads, webtoons, and Guided View from panel to panel.' },
+];
+const here = Astro.url.pathname.replace(/\/$/, '') + '/';
+---
+
+<section class:list={['section', alt && 'section--alt']}>
+  <div class="shell">
+    <div class="doors">
+      {kinds.filter((kind) => kind.href !== here).map((kind) => (
+        <a class="door" href={kind.href}>
+          <h3>{kind.name}</h3>
+          <p>{kind.text}</p>
+          <span>{kind.name} in Vora &rarr;</span>
+        </a>
+      ))}
+      <a class="door" href="/install/">
+        <h3>Install Vora</h3>
+        <p>Docker, docker compose, Unraid or the Windows installer.</p>
+        <span>Get started &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>

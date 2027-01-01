@@ -1,0 +1,38 @@
+---
+interface Props {
+  /** What it is, where it is, what it needs. The place and the need may hold HTML. */
+  rows: [what: string, where: string, needs: string][];
+}
+const { rows } = Astro.props;
+---
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="What an admin turns on">
+  <table>
+    <thead><tr><th>For this</th><th>Go to</th><th>What it takes</th></tr></thead>
+    <tbody>
+      {rows.map(([what, where, needs]) => (
+        <tr>
+          <td><strong>{what}</strong></td>
+          <td set:html={where} />
+          <td set:html={needs} />
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  td { vertical-align: top; }
+  td strong { color: var(--text-primary); font-weight: 650; }
+
+  /* On a phone each row becomes a block, so nothing has to be scrolled sideways. */
+  @media (max-width: 640px) {
+    table { min-width: 0; }
+    thead { display: none; }
+    tr, td { display: block; }
+    tr { padding: 0.9rem 1rem; border-bottom: 1px solid var(--border-subtle); }
+    tr:last-child { border-bottom: none; }
+    td { padding: 0.15rem 0; border: none; }
+    td:nth-child(2) { color: var(--text-muted); font-size: 0.84rem; }
+  }
+</style>

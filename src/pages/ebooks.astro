@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import Feature from '../components/Feature.astro';
+import LibrarySetup from '../components/LibrarySetup.astro';
+import AdminSwitches from '../components/AdminSwitches.astro';
+import ReadingFigure from '../components/ReadingFigure.astro';
+import ReadingDoors from '../components/ReadingDoors.astro';
+
+const layout = `Author Name/
+  Single Title/
+    Single Title.epub
+  Series Name/
+    01 - First Title/
+      First Title.epub
+    02 - Second Title/
+      Second Title.azw3`;
+---
+
+<Base
+  title="Ebooks — a self-hosted ebook library and reader in Vora"
+  description="Read your own EPUB, AZW3 and MOBI ebooks with Vora, on the web, phone, tablet and TV. Highlights, notes, search, a dictionary, and read-along with the audiobook. Works with KOReader over OPDS. Free and self-hosted."
+>
+  <section class="section section--tight">
+    <div class="shell">
+      <div class="spotlight">
+        <div class="spotlight__body">
+          <span class="eyebrow">Ebooks</span>
+          <h1 style="font-size: clamp(2rem, 5vw, 3.2rem);">Your bookshelf, on every screen</h1>
+          <p class="lede">
+            Open a book in the browser, on a phone or tablet, or on the television. Every screen opens
+            it at the page where you stopped.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#setup">Add the library</a>
+            <a class="btn btn--ghost" href="#admin">What to turn on</a>
+          </div>
+        </div>
+        <ReadingFigure kind="ebook" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="shell">
+      <div class="section-head">
+        <h2>What you get</h2>
+        <p class="lede">
+          The reader is part of Vora. There is nothing else to install, in the web app or in the apps for
+          Android, Fire TV, iPhone, iPad, Apple TV and Roku.
+        </p>
+      </div>
+      <div class="grid">
+        <Feature title="Pages the way you like them" icon="sliders">
+          Text size, margins, line spacing, and light, sepia, dark, black or high-contrast pages. The
+          fonts include Literata and OpenDyslexic. Turn pages or scroll.
+        </Feature>
+        <Feature title="Highlights and notes" icon="grid">
+          On the web, phones, tablets and Roku. On the web you can save them all as a file.
+        </Feature>
+        <Feature title="Look things up" icon="search">
+          Look up a word without leaving the page. On everything but Apple TV, you can also search the
+          whole book.
+        </Feature>
+        <Feature title="Continue Reading" icon="clock">
+          Started books have a row of their own on Home. Reading history shows what you finished, and the
+          web app turns it into yearly stats.
+        </Feature>
+        <Feature title="Series and what comes next" icon="film">
+          On the web and Roku, a finished book offers the next one in its series. Turn on the spoiler
+          guard to hide the covers and descriptions of books you haven't reached.
+        </Feature>
+        <Feature title="Recaps without spoilers" icon="bolt">
+          Back after a month? On the web, the AI you connected can sum up the story and say who is who,
+          from the pages you have read and nothing after them.
+        </Feature>
+        <Feature title="Other reading apps" icon="plug">
+          KOReader and other apps can browse your books over OPDS, and KOReader keeps its place in step
+          with Vora.
+        </Feature>
+        <Feature title="Bring your history" icon="users">
+          In the web app, import what you have read from Goodreads, StoryGraph, Calibre, Audiobookshelf,
+          Komga or Kavita.
+        </Feature>
+        <Feature title="Want to Read" icon="users">
+          Keep a list of what comes next. With a request server connected, people can ask for books that
+          aren't in the library yet.
+        </Feature>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="read-along">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">Read-along</span>
+        <h2>Read and listen at the same time</h2>
+        <p class="lede">
+          When you have a book as an ebook and as an audiobook, Vora can light up each sentence as it is
+          spoken and turn the pages for you. It works on every screen Vora reads books on.
+        </p>
+      </div>
+      <ul class="checklist" style="max-width: 74ch;">
+        <li><strong>Switch whenever you like.</strong> Listen on the way home, then read on from the same sentence.</li>
+        <li><strong>Made on your own server.</strong> Vora works out when each sentence is spoken. Neither the book nor the recording is sent anywhere.</li>
+        <li><strong>Once for each book.</strong> It runs in the background and can take hours for a large library. A transcode worker can do it instead.</li>
+        <li><strong>Both have to be the same book.</strong> Vora pairs them by title and author, and says so when the recording looks abridged or different. You can also link two books by hand.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="setup">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">Set it up</span>
+        <h2>Add an ebook library</h2>
+        <p class="lede">
+          Vora reads EPUB, AZW3 and MOBI. Books with copy protection are listed, but can't be opened. PDF
+          files in an ebook library are skipped.
+        </p>
+      </div>
+      <LibrarySetup type="E-books" folder="books" layout={layout}>
+        <Fragment slot="layout">
+          A Calibre library works as it is, with the details you set there. Otherwise use folders for the
+          author and the title. Several formats of one book become one book.
+        </Fragment>
+        <Fragment slot="add">
+          Files that can't be read are listed for you with the reason.
+        </Fragment>
+      </LibrarySetup>
+    </div>
+  </section>
+
+  <section class="section" id="admin">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">For the admin</span>
+        <h2>What to turn on, and what to download</h2>
+        <p class="lede">
+          Reading needs nothing extra. Covers and details come from your files, and Open Library fills in the rest
+          without a key. These are off until you want them.
+        </p>
+      </div>
+      <AdminSwitches rows={[
+        ['Read-along', 'Admin → Read-Along', 'Turn it on. The speech model (60 MB for the standard one) downloads itself the first time a book needs it.'],
+        ['Reading apps', 'Webhooks & API Keys → Reading Apps', 'Turn on <em>Allow reading apps</em>, and give an account <em>Allow book downloads</em> if it may fetch files. Each person then makes a key under Settings → Reading apps. The catalog is at <code>/opds</code> on your server.'],
+        ['Recaps', 'Admin → AI', 'Turn on book recaps. They need an AI connection: OpenAI, or a model on your own computer. The text you have read is sent to it, so each person also has to say yes.'],
+        ['History from another server', 'Admin → Plugins', 'Enter the address of your Audiobookshelf, Komga or Kavita. Each person uses their own key. Goodreads, StoryGraph and Calibre files need nothing.'],
+        ['Requests', 'Requests → Request Servers', 'Connect Chaptarr or LazyLibrarian.'],
+        ['Age limits', 'The library\'s settings, and each profile', 'A profile with an age limit sees no unrated books, unless you give the library a default rating.'],
+      ]} />
+    </div>
+  </section>
+
+  <ReadingDoors alt />
+</Base>
